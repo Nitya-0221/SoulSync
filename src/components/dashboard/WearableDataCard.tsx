@@ -20,7 +20,7 @@ const WearableDataCard = ({ title, icon: Icon, value, details, trend }: Wearable
   };
 
   return (
-    <Card className="shadow-lg bg-card text-card-foreground">
+    <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-lg font-medium text-card-foreground">{title}</CardTitle>
         <Icon className="h-6 w-6 text-primary" />

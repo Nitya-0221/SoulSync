@@ -13,7 +13,7 @@ const CurrentMoodWidget = ({ mood = 'neutral', message = "Let's check in.", inte
   const iconColor = mood === 'positive' ? 'text-green-400' : mood === 'negative' ? 'text-red-400' : mood === 'distress' ? 'text-orange-400' : 'text-primary';
 
   return (
-    <Card className="shadow-lg bg-card text-card-foreground">
+    <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
       <CardHeader>
         <CardTitle className="text-xl flex items-center">
           <MoodIcon className={`mr-2 h-6 w-6 ${iconColor}`} />

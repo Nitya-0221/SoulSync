@@ -108,7 +108,7 @@ export default function DashboardPage() {
 
       <section>
         <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground">Activity Overview</h2>
-        <Card className="shadow-lg bg-card text-card-foreground">
+        <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
           <CardHeader>
             <CardTitle className="text-xl flex items-center">
               <ActivityIcon className="mr-2 h-6 w-6 text-primary" />

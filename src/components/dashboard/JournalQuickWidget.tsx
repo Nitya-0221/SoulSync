@@ -20,7 +20,7 @@ const JournalQuickWidget = () => {
   };
 
   return (
-    <Card className="shadow-lg bg-card text-card-foreground col-span-1 md:col-span-2">
+    <Card className="shadow-lg bg-card text-card-foreground col-span-1 md:col-span-2 transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
       <CardHeader>
         <CardTitle className="text-xl flex items-center">
           <BookOpen className="mr-2 h-6 w-6 text-primary" />
