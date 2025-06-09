@@ -68,7 +68,7 @@ export default function DashboardPage() {
           <Sparkles className="h-10 w-10" />
         </div>
         <p className="text-lg text-foreground/80">
-          Feel seen even in silence with SoulSYNC
+          Feel seen,even in silence -with SoulSync
         </p>
       </header>
       
