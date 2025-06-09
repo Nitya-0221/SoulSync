@@ -1,26 +1,61 @@
 
+'use client';
+
+import { useState, useEffect } from 'react';
 import { Heart, Moon, Footprints, Activity as ActivityIcon } from 'lucide-react';
 import WearableDataCard from '@/components/dashboard/WearableDataCard';
 import JournalQuickWidget from '@/components/dashboard/JournalQuickWidget';
 import CurrentMoodWidget from '@/components/dashboard/CurrentMoodWidget';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import Image from 'next/image';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip as RechartsTooltip } from 'recharts';
+import { ChartContainer, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
+
+// Mock AI analysis result - in a real app, this would come from APIs/backend
+const mockMoodAnalysis = {
+  mood: 'positive', // 'neutral', 'negative', 'distress'
+  message: 'Feeling calm and collected today.',
+  intervention: 'Continue practicing mindfulness. Maybe try a short walk.'
+};
+// const mockMoodAnalysis = null; // To test initial state
+
+const initialWearableData = {
+  heartRate: { current: 72, avgToday: 75, trend: 'stable' },
+  sleep: { duration: '7h 30m', quality: 'good', stages: { deep: '1h 30m', light: '5h', rem: '1h' } },
+  activity: { steps: 8500, goal: 10000, calories: 350 },
+};
+
+const chartConfig = {
+  activity: {
+    label: "Activity Level",
+    color: "hsl(var(--chart-1))",
+  },
+} satisfies ChartConfig;
+
 
 export default function DashboardPage() {
-  // Mock data - in a real app, this would come from APIs/backend
-  const wearableData = {
-    heartRate: { current: 72, avgToday: 75, trend: 'stable' },
-    sleep: { duration: '7h 30m', quality: 'good', stages: { deep: '1h 30m', light: '5h', rem: '1h' } },
-    activity: { steps: 8500, goal: 10000, calories: 350 },
-  };
+  const [wearableData, setWearableData] = useState(initialWearableData);
+  const [weeklyActivityData, setWeeklyActivityData] = useState<Array<{ day: string; activity: number }>>([]);
+  const [moodAnalysis, setMoodAnalysis] = useState(mockMoodAnalysis);
 
-  // Mock AI analysis result
-  const moodAnalysis = {
-    mood: 'positive', // 'neutral', 'negative', 'distress'
-    message: 'Feeling calm and collected today.',
-    intervention: 'Continue practicing mindfulness. Maybe try a short walk.'
-  };
-  // const moodAnalysis = null; // To test initial state
+  useEffect(() => {
+    // Simulate fetching/updating data on mount or when certain conditions change
+    // For example, updating wearable data with some randomness
+    setWearableData(prev => ({
+      ...prev,
+      heartRate: { ...prev.heartRate, current: 65 + Math.floor(Math.random() * 20) },
+      activity: { ...prev.activity, steps: 7000 + Math.floor(Math.random() * 3000) },
+    }));
+
+    // Generate random chart data
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const newChartData = days.map(day => ({
+      day,
+      activity: Math.floor(Math.random() * 120) + 20, // Activity between 20 and 140
+    }));
+    setWeeklyActivityData(newChartData);
+
+  }, []);
+
 
   return (
     <div className="space-y-6">
@@ -35,21 +70,18 @@ export default function DashboardPage() {
             value={`${wearableData.heartRate.current} bpm`}
             details={`Avg: ${wearableData.heartRate.avgToday} bpm`}
             trend={wearableData.heartRate.trend}
-            colorClass="text-red-400"
           />
           <WearableDataCard
             title="Sleep"
             icon={Moon}
             value={wearableData.sleep.duration}
             details={`Quality: ${wearableData.sleep.quality} | Deep: ${wearableData.sleep.stages.deep}`}
-            colorClass="text-blue-400"
           />
           <WearableDataCard
             title="Activity"
             icon={Footprints}
             value={`${wearableData.activity.steps} steps`}
             details={`Goal: ${wearableData.activity.goal} | ${wearableData.activity.calories} Cal`}
-            colorClass="text-green-400"
           />
         </div>
       </section>
@@ -74,15 +106,28 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <p className="text-card-foreground/80 mb-4">A visual representation of your activity levels throughout the week.</p>
-            <div className="relative h-64 w-full">
-               <Image 
-                src="https://placehold.co/600x300.png" 
-                alt="Activity chart placeholder" 
-                layout="fill" 
-                objectFit="contain"
-                data-ai-hint="activity chart"
-              />
-            </div>
+            {weeklyActivityData.length > 0 ? (
+              <ChartContainer config={chartConfig} className="h-[250px] w-full">
+                <BarChart accessibilityLayer data={weeklyActivityData} margin={{ top: 5, right: 20, left: -20, bottom: 5 }}>
+                  <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                  <XAxis 
+                    dataKey="day" 
+                    tickLine={false} 
+                    axisLine={false} 
+                    tickMargin={8} 
+                    tickFormatter={(value) => value.slice(0, 3)}
+                  />
+                  <YAxis tickLine={false} axisLine={false} tickMargin={8} />
+                  <RechartsTooltip 
+                    cursor={false} 
+                    content={<ChartTooltipContent indicator="dot" />} 
+                  />
+                  <Bar dataKey="activity" fill="var(--color-activity)" radius={4} />
+                </BarChart>
+              </ChartContainer>
+            ) : (
+              <div className="text-center py-10 text-card-foreground/70">Loading chart data...</div>
+            )}
           </CardContent>
         </Card>
       </section>

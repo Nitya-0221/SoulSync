@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Download, Trash2, ShieldCheck, Bell, UserCog, Watch, LinkIcon, Unlink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 interface WearableStatus {
   fitbit: boolean;
@@ -79,7 +80,7 @@ export default function SettingsPage() {
             <div key={service.id} className="flex items-center justify-between p-3 border border-border rounded-md">
               <div>
                 <Label htmlFor={`wearable-${service.id}`} className="font-medium text-card-foreground">{service.name}</Label>
-                <p className={`text-sm ${wearableStatus[service.id] ? 'text-green-400' : 'text-card-foreground/70'}`}>
+                <p className={cn("text-sm", wearableStatus[service.id] ? 'text-green-600 dark:text-green-400' : 'text-card-foreground/70')}>
                   Status: {wearableStatus[service.id] ? 'Connected' : 'Disconnected'}
                 </p>
               </div>

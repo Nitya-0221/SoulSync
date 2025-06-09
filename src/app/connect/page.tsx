@@ -29,7 +29,7 @@ export default function ConnectPage() {
         </CardHeader>
         <CardContent className="space-y-2">
           <p className="text-sm text-card-foreground/90">Specializes in anxiety, stress management, and CBT.</p>
-          <p className="text-sm text-card-foreground/80">Availability: <span className="font-semibold text-green-400">Online Now</span></p>
+          <p className="text-sm text-card-foreground/80">Availability: <span className="font-semibold text-green-600 dark:text-green-400">Online Now</span></p>
         </CardContent>
         <CardFooter className="flex flex-col space-y-3 pt-4">
           <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
