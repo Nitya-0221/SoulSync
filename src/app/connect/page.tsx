@@ -1,7 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { PhoneOutgoing, Video, MessageSquareHeart, UserCircle } from 'lucide-react';
+import { PhoneOutgoing, Video, MessageSquareHeart, UserCircle, ShieldCheck, BadgeCheck, MessagesSquare } from 'lucide-react';
 
 export default function ConnectPage() {
   return (
@@ -42,13 +42,22 @@ export default function ConnectPage() {
       </Card>
 
       <div className="pt-4 max-w-2xl">
-        <h2 className="text-xl font-semibold text-foreground mb-2">What to Expect:</h2>
-        <ul className="list-disc list-inside text-left text-foreground/80 space-y-1">
-          <li>Sessions are confidential and secure.</li>
-          <li>Our counselors are licensed professionals ready to listen and support you.</li>
-          <li>You can choose between chat or video call based on your comfort.</li>
+        <h2 className="text-xl font-semibold text-foreground mb-3">What to Expect:</h2>
+        <ul className="space-y-3 text-left text-foreground/80">
+          <li className="flex items-start">
+            <ShieldCheck className="mr-3 h-5 w-5 text-primary flex-shrink-0 mt-1" />
+            <span>Sessions are confidential and secure, ensuring your privacy.</span>
+          </li>
+          <li className="flex items-start">
+            <BadgeCheck className="mr-3 h-5 w-5 text-primary flex-shrink-0 mt-1" />
+            <span>Our counselors are licensed professionals, ready to listen and support you effectively.</span>
+          </li>
+          <li className="flex items-start">
+            <MessagesSquare className="mr-3 h-5 w-5 text-primary flex-shrink-0 mt-1" />
+            <span>You can choose between chat or video call based on your comfort and preference.</span>
+          </li>
         </ul>
-        <p className="mt-4 text-sm text-foreground/70">
+        <p className="mt-6 text-sm text-foreground/70">
           If this is an emergency, please call your local emergency number or a crisis hotline immediately.
         </p>
       </div>
