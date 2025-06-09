@@ -43,7 +43,7 @@ export default function BillingPage() {
             <Package className="mr-2 h-5 w-5 text-primary" />
             Current Subscription
           </CardTitle>
-          <CardDescription className="text-card-foreground/80">
+          <CardDescription className="text-muted-foreground">
             Overview of your current SoulSync plan.
           </CardDescription>
         </CardHeader>
@@ -52,7 +52,7 @@ export default function BillingPage() {
             <p className="text-lg font-semibold text-primary">SoulSync Premium</p>
             <p className="text-card-foreground/90">$9.99 / month</p>
           </div>
-          <p className="text-sm text-card-foreground/80">
+          <p className="text-sm text-muted-foreground">
             Your plan renews on August 15, 2024.
           </p>
           <Button onClick={handleManagePlan} className="bg-primary hover:bg-primary/90 text-primary-foreground">
@@ -67,7 +67,7 @@ export default function BillingPage() {
             <Wallet className="mr-2 h-5 w-5 text-primary" />
             Payment Methods
           </CardTitle>
-          <CardDescription className="text-card-foreground/80">
+          <CardDescription className="text-muted-foreground">
             Manage your saved payment methods.
           </CardDescription>
         </CardHeader>
@@ -75,7 +75,7 @@ export default function BillingPage() {
           <div className="p-4 border border-border rounded-md flex justify-between items-center bg-background/30">
             <div>
               <p className="font-medium text-card-foreground">Visa **** **** **** 1234</p>
-              <p className="text-sm text-card-foreground/70">Expires 12/2026</p>
+              <p className="text-sm text-muted-foreground">Expires 12/2026</p>
             </div>
             <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10">Remove</Button>
           </div>
@@ -92,7 +92,7 @@ export default function BillingPage() {
             <History className="mr-2 h-5 w-5 text-primary" />
             Billing History
           </CardTitle>
-          <CardDescription className="text-card-foreground/80">
+          <CardDescription className="text-muted-foreground">
             View your past invoices and payments.
           </CardDescription>
         </CardHeader>
@@ -113,9 +113,9 @@ export default function BillingPage() {
                 {mockInvoices.map((invoice) => (
                   <TableRow key={invoice.id}>
                     <TableCell className="font-medium text-card-foreground">{invoice.id}</TableCell>
-                    <TableCell className="text-card-foreground/80">{invoice.date}</TableCell>
-                    <TableCell className="text-card-foreground/80">{invoice.description}</TableCell>
-                    <TableCell className="text-card-foreground/80">{invoice.amount}</TableCell>
+                    <TableCell className="text-muted-foreground">{invoice.date}</TableCell>
+                    <TableCell className="text-muted-foreground">{invoice.description}</TableCell>
+                    <TableCell className="text-muted-foreground">{invoice.amount}</TableCell>
                     <TableCell>
                       <Badge variant={invoice.status === 'Paid' ? 'default' : 'secondary'} 
                              className={invoice.status === 'Paid' ? 'bg-green-600/80 dark:bg-green-400/80 text-white' : ''}>
@@ -133,7 +133,7 @@ export default function BillingPage() {
               </TableBody>
             </Table>
           ) : (
-            <p className="text-center py-4 text-card-foreground/70">No billing history found.</p>
+            <p className="text-center py-4 text-muted-foreground">No billing history found.</p>
           )}
         </CardContent>
       </Card>

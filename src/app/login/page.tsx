@@ -17,7 +17,7 @@ export default function LoginPage() {
             <Sparkles className="h-10 w-10 text-primary" />
           </div>
           <CardTitle className="text-3xl font-headline text-primary">Welcome Back</CardTitle>
-          <CardDescription className="text-card-foreground/80">
+          <CardDescription className="text-muted-foreground">
             Sign in to continue your SoulSync journey.
           </CardDescription>
         </CardHeader>
@@ -28,7 +28,7 @@ export default function LoginPage() {
               id="email" 
               type="email" 
               placeholder="you@example.com" 
-              className="bg-input text-input-foreground placeholder:text-input-foreground/70" 
+              className="bg-input text-input-foreground placeholder:text-muted-foreground" 
             />
           </div>
           <div className="space-y-2">
@@ -42,7 +42,7 @@ export default function LoginPage() {
               id="password" 
               type="password" 
               placeholder="••••••••" 
-              className="bg-input text-input-foreground placeholder:text-input-foreground/70"
+              className="bg-input text-input-foreground placeholder:text-muted-foreground"
             />
           </div>
         </CardContent>
@@ -51,7 +51,7 @@ export default function LoginPage() {
             <LogIn className="mr-2 h-5 w-5" />
             Login
           </Button>
-          <p className="text-center text-sm text-card-foreground/80">
+          <p className="text-center text-sm text-muted-foreground">
             Don&apos;t have an account?{' '}
             <Link href="#" className="font-semibold text-primary hover:underline">
               Sign Up

@@ -49,7 +49,7 @@ export default function ChatMessageList({ messages, currentUserId }: ChatMessage
               <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
               <p className={cn(
                 "text-xs mt-1 text-right",
-                isCurrentUser ? "text-primary-foreground/70" : "text-card-foreground/70"
+                isCurrentUser ? "text-primary-foreground/70" : "text-muted-foreground"
               )}>
                 {msg.timestamp}
               </p>

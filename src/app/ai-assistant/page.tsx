@@ -76,7 +76,7 @@ export default function AIAssistantPage() {
         <Bot className="h-8 w-8 text-primary" />
         <div>
           <h1 className="text-2xl font-headline font-semibold">AI Wellness Companion</h1>
-          <p className="text-sm text-card-foreground/80">Chat with SoulSync AI for support and guidance.</p>
+          <p className="text-sm text-muted-foreground">Chat with SoulSync AI for support and guidance.</p>
         </div>
       </header>
       

@@ -24,7 +24,7 @@ body {
     --secondary-foreground: 228 52% 24%; /* Dark Blue */
 
     --muted: 229 25% 85%; /* Very light Lavender */
-    --muted-foreground: 228 40% 45%; /* Muted Dark Blue */
+    --muted-foreground: 0 0% 25%; /* Darker Gray for better contrast */
 
     --accent: 229 56% 46%; /* New: #344CB7 */
     --accent-foreground: 0 0% 100%; /* White */
@@ -105,6 +105,6 @@ body {
     @apply bg-background text-foreground;
   }
   ::placeholder {
-    @apply text-muted-foreground opacity-70;
+    @apply text-muted-foreground;
   }
 }

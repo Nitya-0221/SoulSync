@@ -16,7 +16,7 @@ const WearableDataCard = ({ title, icon: Icon, value, details, trend }: Wearable
   const trendColorClass = () => {
     if (trend === 'increasing') return 'text-destructive'; 
     if (trend === 'decreasing') return 'text-green-500 dark:text-green-400';
-    return 'text-card-foreground/80'; // Neutral
+    return 'text-muted-foreground'; // Neutral
   };
 
   return (
@@ -27,7 +27,7 @@ const WearableDataCard = ({ title, icon: Icon, value, details, trend }: Wearable
       </CardHeader>
       <CardContent>
         <div className="text-3xl font-bold text-primary">{value}</div>
-        {details && <p className="text-xs text-card-foreground/80 pt-1">{details}</p>}
+        {details && <p className="text-xs text-muted-foreground pt-1">{details}</p>}
         {trend && <p className={cn("text-xs pt-1", trendColorClass())}>Trend: {trend}</p>}
       </CardContent>
     </Card>

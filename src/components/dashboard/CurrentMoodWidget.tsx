@@ -19,7 +19,7 @@ const CurrentMoodWidget = ({ mood = 'neutral', message = "Let's check in.", inte
           <MoodIcon className={`mr-2 h-6 w-6 ${iconColor}`} />
           Current State
         </CardTitle>
-        <CardDescription className="text-card-foreground/80">{message}</CardDescription>
+        <CardDescription className="text-muted-foreground">{message}</CardDescription>
       </CardHeader>
       <CardContent>
         {intervention && (
@@ -32,10 +32,10 @@ const CurrentMoodWidget = ({ mood = 'neutral', message = "Let's check in.", inte
           </div>
         )}
         {!intervention && mood === 'neutral' && (
-          <p className="text-sm text-card-foreground/80">No immediate concerns detected. Keep up the self-awareness!</p>
+          <p className="text-sm text-muted-foreground">No immediate concerns detected. Keep up the self-awareness!</p>
         )}
          {!intervention && mood !== 'neutral' && mood !== 'distress' && (
-          <p className="text-sm text-card-foreground/80">Consider writing a journal entry to explore your feelings.</p>
+          <p className="text-sm text-muted-foreground">Consider writing a journal entry to explore your feelings.</p>
         )}
       </CardContent>
     </Card>

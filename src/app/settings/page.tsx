@@ -79,7 +79,7 @@ export default function SettingsPage() {
             <Watch className="mr-2 h-6 w-6 text-primary" />
             Wearable Device Integration
           </CardTitle>
-          <CardDescription className="text-card-foreground/80">
+          <CardDescription className="text-muted-foreground">
             Connect your wearable devices to sync health data for more personalized insights.
           </CardDescription>
         </CardHeader>
@@ -90,10 +90,10 @@ export default function SettingsPage() {
                 {service.icon ? <service.icon className="h-6 w-6 text-primary mt-1" /> : <Watch className="h-6 w-6 text-muted-foreground mt-1" /> }
                 <div>
                   <Label htmlFor={`wearable-${service.id}`} className="font-medium text-card-foreground text-base">{service.name}</Label>
-                  <p className={cn("text-xs mt-0.5", wearableStatus[service.id] ? 'text-green-600 dark:text-green-400' : 'text-card-foreground/70')}>
+                  <p className={cn("text-xs mt-0.5", wearableStatus[service.id] ? 'text-green-600 dark:text-green-400' : 'text-muted-foreground')}>
                     Status: {wearableStatus[service.id] ? 'Connected' : 'Disconnected'}
                   </p>
-                  <p className="text-xs text-card-foreground/70 mt-1">{service.description}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{service.description}</p>
                 </div>
               </div>
               <Button 
@@ -120,19 +120,19 @@ export default function SettingsPage() {
             <ShieldCheck className="mr-2 h-6 w-6 text-primary" />
             Privacy & Data
           </CardTitle>
-          <CardDescription className="text-card-foreground/80">Manage your data and privacy settings.</CardDescription>
+          <CardDescription className="text-muted-foreground">Manage your data and privacy settings.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-2">
             <h3 className="text-lg font-medium text-card-foreground">Data Control</h3>
-            <p className="text-sm text-card-foreground/80">
+            <p className="text-sm text-muted-foreground">
               SoulSync uses end-to-end encryption for all your sensitive data. You have full control over your information.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 border border-border rounded-lg">
             <div>
               <Label htmlFor="export-data" className="text-md font-medium text-card-foreground">Export Your Data</Label>
-              <p className="text-sm text-card-foreground/70">Download all your journal entries, AI analysis history, and app settings in a portable format.</p>
+              <p className="text-sm text-muted-foreground">Download all your journal entries, AI analysis history, and app settings in a portable format.</p>
             </div>
             <Button onClick={handleExportData} variant="outline" className="border-primary text-primary hover:bg-primary/10">
               <Download className="mr-2 h-4 w-4" />
@@ -151,7 +151,7 @@ export default function SettingsPage() {
           </div>
           <div className="space-y-3 p-4 border border-border rounded-lg bg-background/30">
             <Label htmlFor="privacy-policy" className="text-md font-medium text-card-foreground">Privacy Policy & Data Usage</Label>
-            <p className="text-sm text-card-foreground/70">Understand how SoulSync protects your privacy and manages your data. Read our full policy for details.</p>
+            <p className="text-sm text-muted-foreground">Understand how SoulSync protects your privacy and manages your data. Read our full policy for details.</p>
             <Button 
               variant="outline" 
               className="border-primary text-primary hover:bg-primary/10" 
@@ -170,13 +170,13 @@ export default function SettingsPage() {
             <Bell className="mr-2 h-6 w-6 text-primary" />
             Notifications
           </CardTitle>
-          <CardDescription className="text-card-foreground/80">Manage your notification preferences.</CardDescription>
+          <CardDescription className="text-muted-foreground">Manage your notification preferences.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between p-4 border border-border rounded-lg bg-background/30">
             <div>
               <Label htmlFor="master-notifications" className="font-medium text-card-foreground text-base">Enable All Notifications</Label>
-              <p className="text-sm text-card-foreground/70">Toggle all app notifications on or off globally.</p>
+              <p className="text-sm text-muted-foreground">Toggle all app notifications on or off globally.</p>
             </div>
             <Switch id="master-notifications" defaultChecked className="data-[state=checked]:bg-primary" />
           </div>
@@ -184,21 +184,21 @@ export default function SettingsPage() {
           <div className="flex items-center justify-between p-4 border border-border rounded-lg">
             <div>
               <Label htmlFor="intervention-suggestions" className="font-medium text-card-foreground text-base">Intervention Suggestions</Label>
-              <p className="text-sm text-card-foreground/70">Receive notifications for personalized coping strategies based on your journal entries and mood.</p>
+              <p className="text-sm text-muted-foreground">Receive notifications for personalized coping strategies based on your journal entries and mood.</p>
             </div>
             <Switch id="intervention-suggestions" defaultChecked className="data-[state=checked]:bg-primary" />
           </div>
           <div className="flex items-center justify-between p-4 border border-border rounded-lg">
             <div>
               <Label htmlFor="group-activity" className="font-medium text-card-foreground text-base">Support Group Activity</Label>
-              <p className="text-sm text-card-foreground/70">Get notified about new messages or important updates in your joined support groups.</p>
+              <p className="text-sm text-muted-foreground">Get notified about new messages or important updates in your joined support groups.</p>
             </div>
             <Switch id="group-activity" className="data-[state=checked]:bg-primary"/>
           </div>
            <div className="flex items-center justify-between p-4 border border-border rounded-lg">
             <div>
               <Label htmlFor="daily-checkin" className="font-medium text-card-foreground text-base">Daily Check-in Reminders</Label>
-              <p className="text-sm text-card-foreground/70">Receive a gentle reminder to log your mood or write a journal entry.</p>
+              <p className="text-sm text-muted-foreground">Receive a gentle reminder to log your mood or write a journal entry.</p>
             </div>
             <Switch id="daily-checkin" defaultChecked className="data-[state=checked]:bg-primary"/>
           </div>

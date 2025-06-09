@@ -19,10 +19,10 @@ export default function GroupCard({ id, name, description, memberCount }: GroupC
       </div>
       <CardHeader className="pt-4">
         <CardTitle className="text-xl text-primary">{name}</CardTitle>
-        <CardDescription className="text-card-foreground/80 min-h-[3rem] line-clamp-2">{description}</CardDescription>
+        <CardDescription className="text-muted-foreground min-h-[3rem] line-clamp-2">{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex-grow">
-        <div className="flex items-center text-sm text-card-foreground/70">
+        <div className="flex items-center text-sm text-muted-foreground">
           <Users className="mr-2 h-4 w-4" />
           <span>{memberCount} members</span>
         </div>

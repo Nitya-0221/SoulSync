@@ -26,7 +26,7 @@ const JournalQuickWidget = () => {
           <BookOpen className="mr-2 h-6 w-6 text-primary" />
           Quick Journal
         </CardTitle>
-        <CardDescription className="text-card-foreground/80">
+        <CardDescription className="text-muted-foreground">
           Jot down your thoughts or feelings.
         </CardDescription>
       </CardHeader>
@@ -35,7 +35,7 @@ const JournalQuickWidget = () => {
           placeholder="How are you feeling right now?"
           value={entry}
           onChange={(e) => setEntry(e.target.value)}
-          className="min-h-[80px] bg-input text-input-foreground placeholder:text-input-foreground/70"
+          className="min-h-[80px] bg-input text-input-foreground placeholder:text-muted-foreground"
         />
         <div className="flex justify-between items-center">
           <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary/10">

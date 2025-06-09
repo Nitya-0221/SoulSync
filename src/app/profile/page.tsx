@@ -40,7 +40,7 @@ export default function ProfilePage() {
             <Edit3 className="mr-2 h-5 w-5 text-primary" />
             Account Details
           </CardTitle>
-          <CardDescription className="text-card-foreground/80">
+          <CardDescription className="text-muted-foreground">
             Manage your personal information.
           </CardDescription>
         </CardHeader>
@@ -51,7 +51,7 @@ export default function ProfilePage() {
               id="name" 
               type="text" 
               defaultValue="Jane Doe" 
-              className="bg-input text-input-foreground placeholder:text-input-foreground/70" 
+              className="bg-input text-input-foreground placeholder:text-muted-foreground" 
             />
           </div>
           <div className="space-y-2">
@@ -60,7 +60,7 @@ export default function ProfilePage() {
               id="email" 
               type="email" 
               defaultValue="jane.doe@example.com" 
-              className="bg-input text-input-foreground placeholder:text-input-foreground/70"
+              className="bg-input text-input-foreground placeholder:text-muted-foreground"
               readOnly 
             />
              <p className="text-xs text-muted-foreground">Email address cannot be changed.</p>
@@ -79,7 +79,7 @@ export default function ProfilePage() {
             <KeyRound className="mr-2 h-5 w-5 text-primary" />
             Security Settings
           </CardTitle>
-          <CardDescription className="text-card-foreground/80">
+          <CardDescription className="text-muted-foreground">
             Manage your password and account security.
           </CardDescription>
         </CardHeader>
@@ -90,7 +90,7 @@ export default function ProfilePage() {
               id="current-password" 
               type="password" 
               placeholder="••••••••" 
-              className="bg-input text-input-foreground placeholder:text-input-foreground/70"
+              className="bg-input text-input-foreground placeholder:text-muted-foreground"
             />
           </div>
           <div className="space-y-2">
@@ -99,7 +99,7 @@ export default function ProfilePage() {
               id="new-password" 
               type="password" 
               placeholder="••••••••" 
-              className="bg-input text-input-foreground placeholder:text-input-foreground/70"
+              className="bg-input text-input-foreground placeholder:text-muted-foreground"
             />
           </div>
           <div className="space-y-2">
@@ -108,7 +108,7 @@ export default function ProfilePage() {
               id="confirm-password" 
               type="password" 
               placeholder="••••••••" 
-              className="bg-input text-input-foreground placeholder:text-input-foreground/70"
+              className="bg-input text-input-foreground placeholder:text-muted-foreground"
             />
           </div>
           <Button onClick={handleChangePassword} variant="outline" className="border-primary text-primary hover:bg-primary/10">

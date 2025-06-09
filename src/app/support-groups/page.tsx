@@ -36,7 +36,7 @@ export default function SupportGroupsPage() {
         <Users2Icon className="h-8 w-8 text-primary" />
         <h1 className="text-3xl font-headline font-semibold text-foreground">Support Groups</h1>
       </div>
-      <p className="text-lg text-foreground/80">
+      <p className="text-lg text-muted-foreground">
         Connect with others in a safe and anonymous environment. Share your experiences and find support.
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

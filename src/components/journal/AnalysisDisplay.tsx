@@ -33,7 +33,7 @@ export default function AnalysisDisplay({ analysis }: AnalysisDisplayProps) {
           {getStatusIcon()}
           <CardTitle className="text-xl">Emotional Analysis</CardTitle>
         </div>
-        <CardDescription className="text-card-foreground/80 pt-1">
+        <CardDescription className="text-muted-foreground pt-1">
           {analysis.distressDetected 
             ? `Potential distress detected. Level: ${distressLevelText}`
             : "No significant emotional distress detected at this time."}

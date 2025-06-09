@@ -91,7 +91,7 @@ export default function GroupChatPage({ params }: { params: { id: string } }) {
           </Avatar>
           <div>
             <h2 className="text-lg font-semibold">{groupInfo.name}</h2>
-            <p className="text-xs text-card-foreground/70">{groupInfo.members} members</p>
+            <p className="text-xs text-muted-foreground">{groupInfo.members} members</p>
           </div>
         </div>
         <Button variant="ghost" size="icon" className="text-card-foreground hover:bg-card-foreground/10">

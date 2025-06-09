@@ -67,10 +67,10 @@ export default function DashboardPage() {
           </h1>
           <Sparkles className="h-10 w-10" />
         </div>
-        <p className="text-lg text-foreground/80">
+        <p className="text-lg text-muted-foreground">
           Feel seen,even in silence -with SoulSync
         </p>
-        <p className="text-md text-foreground/75 max-w-3xl mx-auto mt-4">
+        <p className="text-md text-muted-foreground max-w-3xl mx-auto mt-4">
           SoulSync is your personal companion on the journey to better mental well-being. We help you understand your patterns by integrating data from your wearables, offering a space for private reflection through journaling, and connecting you with supportive communities and professional guidance when you need it. Start exploring your path to a more balanced life today.
         </p>
       </header>
@@ -125,7 +125,7 @@ export default function DashboardPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-card-foreground/80 mb-4">A visual representation of your activity levels throughout the week.</p>
+            <p className="text-muted-foreground mb-4">A visual representation of your activity levels throughout the week.</p>
             {weeklyActivityData.length > 0 ? (
               <ChartContainer config={chartConfig} className="h-[250px] w-full">
                 <BarChart accessibilityLayer data={weeklyActivityData} margin={{ top: 5, right: 20, left: -20, bottom: 5 }}>
@@ -152,7 +152,7 @@ export default function DashboardPage() {
                 </BarChart>
               </ChartContainer>
             ) : (
-              <div className="text-center py-10 text-card-foreground/70">Loading chart data...</div>
+              <div className="text-center py-10 text-muted-foreground">Loading chart data...</div>
             )}
           </CardContent>
         </Card>
