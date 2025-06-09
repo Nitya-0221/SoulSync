@@ -1,4 +1,7 @@
 
+'use client';
+
+import { useState, useEffect } from 'react';
 import { UserCircle, LogOut, Settings as SettingsIcon, CreditCard, User as UserIcon } from 'lucide-react';
 import Logo from '../Logo';
 import SidebarNav from './SidebarNav'; 
@@ -24,6 +27,12 @@ const navItems: NavItem[] = [
 ];
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -40,7 +49,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
           
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+              <Button variant="ghost" className="relative h-10 w-10 rounded-full" aria-label="Open user menu">
                 <Avatar className="h-10 w-10 border border-primary">
                   <AvatarFallback className="bg-muted">
                     <UserCircle className="h-7 w-7 text-primary" />
@@ -96,6 +105,10 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
           {children}
         </main>
       </div>
+      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border/40">
+        {currentYear && <p>© {currentYear} SoulSync. All rights reserved.</p>}
+        {!currentYear && <p>&nbsp;</p>} {/* Placeholder for height consistency before year loads */}
+      </footer>
     </div>
   );
 };
