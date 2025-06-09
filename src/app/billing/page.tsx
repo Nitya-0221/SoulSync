@@ -13,6 +13,7 @@ const mockInvoices = [
   { id: 'INV-2024-002', date: '2024-06-01', description: 'Monthly Subscription', amount: '$9.99', status: 'Paid' },
   { id: 'INV-2024-001', date: '2024-05-01', description: 'Monthly Subscription', amount: '$9.99', status: 'Paid' },
 ];
+// const mockInvoices = []; // To test empty state
 
 export default function BillingPage() {
   const { toast } = useToast();
@@ -96,41 +97,42 @@ export default function BillingPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="text-card-foreground/90">Invoice ID</TableHead>
-                <TableHead className="text-card-foreground/90">Date</TableHead>
-                <TableHead className="text-card-foreground/90">Description</TableHead>
-                <TableHead className="text-card-foreground/90">Amount</TableHead>
-                <TableHead className="text-card-foreground/90">Status</TableHead>
-                <TableHead className="text-right text-card-foreground/90">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {mockInvoices.map((invoice) => (
-                <TableRow key={invoice.id}>
-                  <TableCell className="font-medium text-card-foreground">{invoice.id}</TableCell>
-                  <TableCell className="text-card-foreground/80">{invoice.date}</TableCell>
-                  <TableCell className="text-card-foreground/80">{invoice.description}</TableCell>
-                  <TableCell className="text-card-foreground/80">{invoice.amount}</TableCell>
-                  <TableCell>
-                    <Badge variant={invoice.status === 'Paid' ? 'default' : 'secondary'} 
-                           className={invoice.status === 'Paid' ? 'bg-green-600/80 dark:bg-green-400/80 text-white' : ''}>
-                      {invoice.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Button variant="outline" size="sm" onClick={() => handleDownloadInvoice(invoice.id)} className="border-primary text-primary hover:bg-primary/10">
-                      <Download className="mr-2 h-3 w-3" />
-                      Invoice
-                    </Button>
-                  </TableCell>
+          {mockInvoices.length > 0 ? (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="text-card-foreground/90">Invoice ID</TableHead>
+                  <TableHead className="text-card-foreground/90">Date</TableHead>
+                  <TableHead className="text-card-foreground/90">Description</TableHead>
+                  <TableHead className="text-card-foreground/90">Amount</TableHead>
+                  <TableHead className="text-card-foreground/90">Status</TableHead>
+                  <TableHead className="text-right text-card-foreground/90">Actions</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-           {mockInvoices.length === 0 && (
+              </TableHeader>
+              <TableBody>
+                {mockInvoices.map((invoice) => (
+                  <TableRow key={invoice.id}>
+                    <TableCell className="font-medium text-card-foreground">{invoice.id}</TableCell>
+                    <TableCell className="text-card-foreground/80">{invoice.date}</TableCell>
+                    <TableCell className="text-card-foreground/80">{invoice.description}</TableCell>
+                    <TableCell className="text-card-foreground/80">{invoice.amount}</TableCell>
+                    <TableCell>
+                      <Badge variant={invoice.status === 'Paid' ? 'default' : 'secondary'} 
+                             className={invoice.status === 'Paid' ? 'bg-green-600/80 dark:bg-green-400/80 text-white' : ''}>
+                        {invoice.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <Button variant="outline" size="sm" onClick={() => handleDownloadInvoice(invoice.id)} className="border-primary text-primary hover:bg-primary/10">
+                        <Download className="mr-2 h-3 w-3" />
+                        Invoice
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          ) : (
             <p className="text-center py-4 text-card-foreground/70">No billing history found.</p>
           )}
         </CardContent>

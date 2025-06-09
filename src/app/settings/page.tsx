@@ -50,9 +50,10 @@ export default function SettingsPage() {
   const toggleWearableConnection = (wearable: keyof WearableStatus) => {
     setWearableStatus(prev => {
       const newStatus = !prev[wearable];
+      const serviceName = wearableServices.find(s => s.id === wearable)?.name || wearable;
       toast({
-        title: `${wearable.charAt(0).toUpperCase() + wearable.slice(1).replace('Health', ' Health')} ${newStatus ? 'Connected' : 'Disconnected'}`,
-        description: `Successfully ${newStatus ? 'linked with' : 'unlinked from'} ${wearable.charAt(0).toUpperCase() + wearable.slice(1).replace('Health', ' Health')}.`,
+        title: `${serviceName} ${newStatus ? 'Connected' : 'Disconnected'}`,
+        description: `Successfully ${newStatus ? 'linked with' : 'unlinked from'} ${serviceName}.`,
       });
       return { ...prev, [wearable]: newStatus };
     });
