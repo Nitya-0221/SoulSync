@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
 import { Download, Trash2, ShieldCheck, Bell, UserCog, Watch, LinkIcon, Unlink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -15,6 +14,13 @@ interface WearableStatus {
   fitbit: boolean;
   appleHealth: boolean;
   garmin: boolean;
+}
+
+interface WearableService {
+  id: keyof WearableStatus;
+  name: string;
+  description: string;
+  icon?: React.ElementType;
 }
 
 export default function SettingsPage() {
@@ -52,10 +58,10 @@ export default function SettingsPage() {
     });
   };
 
-  const wearableServices: { id: keyof WearableStatus; name: string; icon?: React.ElementType }[] = [
-    { id: 'fitbit', name: 'Fitbit' }, // Could add specific icons if available or generic Watch icon
-    { id: 'appleHealth', name: 'Apple Health' },
-    { id: 'garmin', name: 'Garmin Watch' },
+  const wearableServices: WearableService[] = [
+    { id: 'fitbit', name: 'Fitbit', description: 'Syncs steps, heart rate, sleep patterns, and activity data.' },
+    { id: 'appleHealth', name: 'Apple Health', description: 'Integrates health records, activity, sleep, and mindfulness data from your iPhone and Apple Watch.' },
+    { id: 'garmin', name: 'Garmin Connect', description: 'Syncs detailed activity metrics, stress levels, body battery, and sleep data.' },
   ];
 
   return (
@@ -72,25 +78,27 @@ export default function SettingsPage() {
             Wearable Device Integration
           </CardTitle>
           <CardDescription className="text-card-foreground/80">
-            Connect your wearable devices to sync health data like heart rate, sleep, and activity levels for more personalized insights.
+            Connect your wearable devices to sync health data for more personalized insights.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {wearableServices.map(service => (
-            <div key={service.id} className="flex items-center justify-between p-4 border border-border rounded-lg bg-background/30">
-              <div className="flex items-center space-x-3">
-                {service.icon ? <service.icon className="h-6 w-6 text-primary" /> : <Watch className="h-6 w-6 text-muted-foreground" /> }
+            <div key={service.id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border border-border rounded-lg bg-background/30 gap-4">
+              <div className="flex items-start space-x-3">
+                {service.icon ? <service.icon className="h-6 w-6 text-primary mt-1" /> : <Watch className="h-6 w-6 text-muted-foreground mt-1" /> }
                 <div>
                   <Label htmlFor={`wearable-${service.id}`} className="font-medium text-card-foreground text-base">{service.name}</Label>
-                  <p className={cn("text-sm", wearableStatus[service.id] ? 'text-green-600 dark:text-green-400' : 'text-card-foreground/70')}>
+                  <p className={cn("text-xs mt-0.5", wearableStatus[service.id] ? 'text-green-600 dark:text-green-400' : 'text-card-foreground/70')}>
                     Status: {wearableStatus[service.id] ? 'Connected' : 'Disconnected'}
                   </p>
+                  <p className="text-xs text-card-foreground/70 mt-1">{service.description}</p>
                 </div>
               </div>
               <Button 
                 onClick={() => toggleWearableConnection(service.id)} 
                 variant={wearableStatus[service.id] ? "outline" : "default"}
                 className={cn(
+                  "w-full sm:w-auto self-end sm:self-center",
                   wearableStatus[service.id] 
                     ? "border-destructive text-destructive hover:bg-destructive/10" 
                     : "bg-primary hover:bg-primary/90 text-primary-foreground"
@@ -122,7 +130,7 @@ export default function SettingsPage() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 border border-border rounded-lg">
             <div>
               <Label htmlFor="export-data" className="text-md font-medium text-card-foreground">Export Your Data</Label>
-              <p className="text-sm text-card-foreground/70">Download all your journal entries and app data.</p>
+              <p className="text-sm text-card-foreground/70">Download all your journal entries, AI analysis history, and app settings in a portable format.</p>
             </div>
             <Button onClick={handleExportData} variant="outline" className="border-primary text-primary hover:bg-primary/10">
               <Download className="mr-2 h-4 w-4" />
@@ -132,7 +140,7 @@ export default function SettingsPage() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 border border-destructive/50 rounded-lg bg-destructive/5">
              <div>
               <Label htmlFor="delete-account" className="text-md font-medium text-destructive">Delete Your Account</Label>
-              <p className="text-sm text-destructive/80">This action is permanent and cannot be undone.</p>
+              <p className="text-sm text-destructive/80">This action is permanent and will erase all your data from SoulSync.</p>
             </div>
             <Button onClick={handleDeleteAccount} variant="destructive" className="bg-destructive hover:bg-destructive/90 text-destructive-foreground">
               <Trash2 className="mr-2 h-4 w-4" />
@@ -154,35 +162,24 @@ export default function SettingsPage() {
           <div className="flex items-center justify-between p-4 border border-border rounded-lg">
             <div>
               <Label htmlFor="intervention-suggestions" className="font-medium text-card-foreground text-base">Intervention Suggestions</Label>
-              <p className="text-sm text-card-foreground/70">Receive notifications for personalized coping strategies.</p>
+              <p className="text-sm text-card-foreground/70">Receive notifications for personalized coping strategies based on your journal entries and mood.</p>
             </div>
             <Switch id="intervention-suggestions" defaultChecked className="data-[state=checked]:bg-primary" />
           </div>
           <div className="flex items-center justify-between p-4 border border-border rounded-lg">
             <div>
               <Label htmlFor="group-activity" className="font-medium text-card-foreground text-base">Support Group Activity</Label>
-              <p className="text-sm text-card-foreground/70">Get notified about new messages in your groups.</p>
+              <p className="text-sm text-card-foreground/70">Get notified about new messages or important updates in your joined support groups.</p>
             </div>
             <Switch id="group-activity" className="data-[state=checked]:bg-primary"/>
           </div>
-        </CardContent>
-      </Card>
-
-       <Card className="bg-card text-card-foreground shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-xl">Account Information</CardTitle>
-          <CardDescription className="text-card-foreground/80">Update your personal details.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <Label htmlFor="email" className="text-card-foreground">Email Address</Label>
-            <Input id="email" type="email" defaultValue="jane.doe@example.com" className="mt-1 bg-input text-input-foreground placeholder:text-input-foreground/70" />
+           <div className="flex items-center justify-between p-4 border border-border rounded-lg">
+            <div>
+              <Label htmlFor="daily-checkin" className="font-medium text-card-foreground text-base">Daily Check-in Reminders</Label>
+              <p className="text-sm text-card-foreground/70">Receive a gentle reminder to log your mood or write a journal entry.</p>
+            </div>
+            <Switch id="daily-checkin" defaultChecked className="data-[state=checked]:bg-primary"/>
           </div>
-          <div>
-            <Label htmlFor="password">Change Password</Label>
-            <Input id="password" type="password" placeholder="New Password" className="mt-1 bg-input text-input-foreground placeholder:text-input-foreground/70" />
-          </div>
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">Update Account</Button>
         </CardContent>
       </Card>
     </div>

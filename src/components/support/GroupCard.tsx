@@ -14,8 +14,8 @@ interface GroupCardProps {
 export default function GroupCard({ id, name, description, memberCount }: GroupCardProps) {
   return (
     <Card className="flex flex-col h-full bg-card text-card-foreground shadow-lg overflow-hidden transition-all hover:shadow-xl hover:border-primary/50">
-      <div className="relative w-full h-36 bg-muted flex items-center justify-center border-b border-border">
-        <Users2 className="h-20 w-20 text-primary/60" />
+      <div className="relative w-full h-36 bg-primary/10 flex items-center justify-center border-b border-border">
+        <Users2 className="h-20 w-20 text-primary/70" />
       </div>
       <CardHeader className="pt-4">
         <CardTitle className="text-xl text-primary">{name}</CardTitle>

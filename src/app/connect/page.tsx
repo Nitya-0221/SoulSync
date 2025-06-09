@@ -14,19 +14,22 @@ export default function ConnectPage() {
         If you're feeling overwhelmed or need professional support, you can connect with a licensed mental health professional. Help is available.
       </p>
 
-      <Card className="w-full max-w-md bg-card text-card-foreground shadow-xl">
+      <Card className="w-full max-w-lg bg-card text-card-foreground shadow-xl">
         <CardHeader className="items-center">
-          <div className="rounded-full border-4 border-primary p-2 bg-muted">
-            <UserCircle className="h-24 w-24 text-primary" />
+          <div className="rounded-full border-4 border-primary p-3 bg-muted shadow-md">
+            <UserCircle className="h-28 w-28 text-primary" />
           </div>
           <CardTitle className="text-2xl pt-4 text-primary">Dr. Evelyn Reed</CardTitle>
           <CardDescription className="text-card-foreground/80">Licensed Clinical Psychologist</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2">
-          <p className="text-sm text-card-foreground/90">Specializes in anxiety, stress management, and CBT.</p>
-          <p className="text-sm text-card-foreground/80">Availability: <span className="font-semibold text-green-600 dark:text-green-400">Online Now</span></p>
+        <CardContent className="space-y-3 px-6 text-left">
+          <p className="text-sm text-card-foreground/90">
+            Dr. Reed has over 10 years of experience helping individuals navigate anxiety, manage stress effectively, and build resilience using Cognitive Behavioral Therapy (CBT) and mindfulness-based approaches. She believes in a collaborative and empathetic approach to therapy.
+          </p>
+          <p className="text-sm text-card-foreground/90"><span className="font-semibold">Specializes in:</span> Anxiety, Stress Management, CBT.</p>
+          <p className="text-sm text-card-foreground/80"><span className="font-semibold">Availability:</span> <span className="font-semibold text-green-600 dark:text-green-400">Online Now</span></p>
         </CardContent>
-        <CardFooter className="flex flex-col space-y-3 pt-4">
+        <CardFooter className="flex flex-col space-y-3 pt-6">
           <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
             <MessageSquareHeart className="mr-2 h-5 w-5" />
             Start Chat Session
