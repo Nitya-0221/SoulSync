@@ -68,7 +68,7 @@ export default function DashboardPage() {
           <Sparkles className="h-10 w-10" />
         </div>
         <p className="text-lg text-foreground/80">
-          Your companion for a balanced mind and a healthier life.
+          Feel seen even in silence with SoulSYNC
         </p>
       </header>
       
