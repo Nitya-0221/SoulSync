@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import type { LucideProps } from 'lucide-react';
-import { Home, BookOpen, Users, PhoneForwarded, Settings as SettingsIcon } from 'lucide-react';
+import { Home, BookOpen, Users, PhoneForwarded, Settings as SettingsIcon, Bot } from 'lucide-react'; // Added Bot
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
 
 // Define a type for the icon map
@@ -21,12 +21,13 @@ const iconMap: IconMap = {
   Users,
   PhoneForwarded,
   Settings: SettingsIcon,
+  Bot, // Added Bot
 };
 
 export interface NavItem {
   href: string;
   label: string;
-  iconName: string; // Changed from icon: LucideIcon
+  iconName: string; 
 }
 
 interface SidebarNavProps {
