@@ -1,0 +1,140 @@
+
+'use client';
+
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { CreditCard, Package, Wallet, History, Download, PlusCircle } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+
+const mockInvoices = [
+  { id: 'INV-2024-003', date: '2024-07-01', description: 'Monthly Subscription', amount: '$9.99', status: 'Paid' },
+  { id: 'INV-2024-002', date: '2024-06-01', description: 'Monthly Subscription', amount: '$9.99', status: 'Paid' },
+  { id: 'INV-2024-001', date: '2024-05-01', description: 'Monthly Subscription', amount: '$9.99', status: 'Paid' },
+];
+
+export default function BillingPage() {
+  const { toast } = useToast();
+
+  const handleManagePlan = () => {
+    toast({ title: "Redirecting to Plan Management", description: "This would typically take you to a plan management page." });
+  };
+
+  const handleAddPaymentMethod = () => {
+    toast({ title: "Add Payment Method", description: "This would open a modal or form to add a new payment method." });
+  };
+  
+  const handleDownloadInvoice = (invoiceId: string) => {
+    toast({ title: "Downloading Invoice", description: `Invoice ${invoiceId} download initiated.` });
+  }
+
+  return (
+    <div className="space-y-8">
+      <div className="flex items-center space-x-3">
+        <CreditCard className="h-8 w-8 text-primary" />
+        <h1 className="text-3xl font-headline font-semibold text-foreground">Billing & Subscriptions</h1>
+      </div>
+
+      <Card className="bg-card text-card-foreground shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-xl flex items-center">
+            <Package className="mr-2 h-5 w-5 text-primary" />
+            Current Subscription
+          </CardTitle>
+          <CardDescription className="text-card-foreground/80">
+            Overview of your current SoulSync plan.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div>
+            <p className="text-lg font-semibold text-primary">SoulSync Premium</p>
+            <p className="text-card-foreground/90">$9.99 / month</p>
+          </div>
+          <p className="text-sm text-card-foreground/80">
+            Your plan renews on August 15, 2024.
+          </p>
+          <Button onClick={handleManagePlan} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+            Manage Plan
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card className="bg-card text-card-foreground shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-xl flex items-center">
+            <Wallet className="mr-2 h-5 w-5 text-primary" />
+            Payment Methods
+          </CardTitle>
+          <CardDescription className="text-card-foreground/80">
+            Manage your saved payment methods.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="p-4 border border-border rounded-md flex justify-between items-center bg-background/30">
+            <div>
+              <p className="font-medium text-card-foreground">Visa **** **** **** 1234</p>
+              <p className="text-sm text-card-foreground/70">Expires 12/2026</p>
+            </div>
+            <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10">Remove</Button>
+          </div>
+          <Button onClick={handleAddPaymentMethod} variant="outline" className="border-primary text-primary hover:bg-primary/10">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add New Payment Method
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card className="bg-card text-card-foreground shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-xl flex items-center">
+            <History className="mr-2 h-5 w-5 text-primary" />
+            Billing History
+          </CardTitle>
+          <CardDescription className="text-card-foreground/80">
+            View your past invoices and payments.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="text-card-foreground/90">Invoice ID</TableHead>
+                <TableHead className="text-card-foreground/90">Date</TableHead>
+                <TableHead className="text-card-foreground/90">Description</TableHead>
+                <TableHead className="text-card-foreground/90">Amount</TableHead>
+                <TableHead className="text-card-foreground/90">Status</TableHead>
+                <TableHead className="text-right text-card-foreground/90">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {mockInvoices.map((invoice) => (
+                <TableRow key={invoice.id}>
+                  <TableCell className="font-medium text-card-foreground">{invoice.id}</TableCell>
+                  <TableCell className="text-card-foreground/80">{invoice.date}</TableCell>
+                  <TableCell className="text-card-foreground/80">{invoice.description}</TableCell>
+                  <TableCell className="text-card-foreground/80">{invoice.amount}</TableCell>
+                  <TableCell>
+                    <Badge variant={invoice.status === 'Paid' ? 'default' : 'secondary'} 
+                           className={invoice.status === 'Paid' ? 'bg-green-600/80 dark:bg-green-400/80 text-white' : ''}>
+                      {invoice.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button variant="outline" size="sm" onClick={() => handleDownloadInvoice(invoice.id)} className="border-primary text-primary hover:bg-primary/10">
+                      <Download className="mr-2 h-3 w-3" />
+                      Invoice
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+           {mockInvoices.length === 0 && (
+            <p className="text-center py-4 text-card-foreground/70">No billing history found.</p>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
