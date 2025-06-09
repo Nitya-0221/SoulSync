@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Heart, Moon, Footprints, Activity as ActivityIcon, Sparkles } from 'lucide-react';
+import { Heart, Moon, Footprints, Activity as ActivityIcon, Sparkles, CheckSquare, Smile } from 'lucide-react';
 import WearableDataCard from '@/components/dashboard/WearableDataCard';
 import JournalQuickWidget from '@/components/dashboard/JournalQuickWidget';
 import CurrentMoodWidget from '@/components/dashboard/CurrentMoodWidget';
@@ -97,13 +97,19 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-3">
-        <JournalQuickWidget />
-        <CurrentMoodWidget 
-          mood={moodAnalysis?.mood as any} 
-          message={moodAnalysis?.message}
-          intervention={moodAnalysis?.intervention}
-        />
+      <section>
+        <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground flex items-center">
+          <CheckSquare className="mr-3 h-7 w-7 text-primary" /> 
+          Daily Check-in & Insights
+        </h2>
+        <div className="grid gap-6 md:grid-cols-3">
+          <JournalQuickWidget />
+          <CurrentMoodWidget 
+            mood={moodAnalysis?.mood as any} 
+            message={moodAnalysis?.message}
+            intervention={moodAnalysis?.intervention}
+          />
+        </div>
       </section>
 
       <section>
