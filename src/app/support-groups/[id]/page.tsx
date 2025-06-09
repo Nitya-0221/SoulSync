@@ -18,12 +18,12 @@ const mockGroupDetails = {
 
 // Mock current user ID
 const currentUserId = "currentUser123";
-const currentUser = { name: "You", avatar: "https://placehold.co/40x40.png?text=Me" };
+const currentUser = { name: "You", avatar: undefined }; // Removed placeholder avatar URL
 
 const otherUsers = [
-  { id: "user1", name: "Alex P.", avatar: "https://placehold.co/40x40.png?text=AP" },
-  { id: "user2", name: "Sam K.", avatar: "https://placehold.co/40x40.png?text=SK" },
-  { id: "user3", name: "Jordan L.", avatar: "https://placehold.co/40x40.png?text=JL" },
+  { id: "user1", name: "Alex P.", avatar: undefined }, // Removed placeholder avatar URL
+  { id: "user2", name: "Sam K.", avatar: undefined }, // Removed placeholder avatar URL
+  { id: "user3", name: "Jordan L.", avatar: undefined }, // Removed placeholder avatar URL
 ];
 
 export default function GroupChatPage({ params }: { params: { id: string } }) {
@@ -84,7 +84,7 @@ export default function GroupChatPage({ params }: { params: { id: string } }) {
             </Link>
           </Button>
           <Avatar className="h-10 w-10">
-            <AvatarImage src={`https://placehold.co/100x100.png?text=${groupInfo.name.substring(0,1)}`} alt={groupInfo.name} data-ai-hint="group avatar" />
+            {/* AvatarImage removed to always show fallback */}
             <AvatarFallback><Users className="h-5 w-5"/></AvatarFallback>
           </Avatar>
           <div>

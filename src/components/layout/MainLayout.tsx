@@ -18,7 +18,7 @@ const navItems: NavItem[] = [
   { href: '/', label: 'Dashboard', iconName: 'Home' },
   { href: '/journal', label: 'Journal', iconName: 'BookOpen' },
   { href: '/support-groups', label: 'Support Groups', iconName: 'Users' },
-  { href: '/ai-assistant', label: 'AI Companion', iconName: 'Bot' }, // Added AI Assistant
+  { href: '/ai-assistant', label: 'AI Companion', iconName: 'Bot' }, 
   { href: '/connect', label: 'Connect Counselor', iconName: 'PhoneForwarded' },
   { href: '/settings', label: 'Settings', iconName: 'Settings' }, 
 ];
@@ -42,7 +42,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-10 w-10 rounded-full">
                 <Avatar className="h-10 w-10 border border-primary">
-                  <AvatarImage src="https://placehold.co/100x100.png" alt="User Avatar" data-ai-hint="user avatar" />
+                  {/* AvatarImage removed to always show fallback */}
                   <AvatarFallback>
                     <UserCircle className="h-10 w-10 text-primary" />
                   </AvatarFallback>

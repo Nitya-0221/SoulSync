@@ -7,7 +7,7 @@ export interface Message {
   sender: string; // 'user' or 'other' or a user ID/name
   text: string;
   timestamp: string;
-  avatar?: string;
+  avatar?: string; // This can be kept if actual image URLs might be used later
   senderName?: string;
 }
 
@@ -30,7 +30,8 @@ export default function ChatMessageList({ messages, currentUserId }: ChatMessage
             )}
           >
             <Avatar className="h-8 w-8">
-              <AvatarImage src={msg.avatar} alt={msg.senderName || 'User'} data-ai-hint="user avatar" />
+              {/* Conditionally render AvatarImage only if msg.avatar is a valid URL, otherwise fallback shows */}
+              {msg.avatar && <AvatarImage src={msg.avatar} alt={msg.senderName || 'User'} />}
               <AvatarFallback>
                 <UserCircle className="h-8 w-8 text-muted-foreground" />
               </AvatarFallback>

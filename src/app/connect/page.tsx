@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { PhoneOutgoing, Video, MessageSquareHeart } from 'lucide-react';
+import { PhoneOutgoing, Video, MessageSquareHeart, UserCircle } from 'lucide-react';
 import Image from 'next/image';
 
 export default function ConnectPage() {
@@ -16,14 +16,9 @@ export default function ConnectPage() {
 
       <Card className="w-full max-w-md bg-card text-card-foreground shadow-xl">
         <CardHeader className="items-center">
-          <Image 
-            src="https://placehold.co/120x120.png" 
-            alt="Counselor placeholder" 
-            width={120} 
-            height={120} 
-            className="rounded-full border-4 border-primary"
-            data-ai-hint="friendly counselor"
-          />
+          <div className="rounded-full border-4 border-primary p-2 bg-muted">
+            <UserCircle className="h-24 w-24 text-primary" />
+          </div>
           <CardTitle className="text-2xl pt-4 text-primary">Dr. Evelyn Reed</CardTitle>
           <CardDescription className="text-card-foreground/80">Licensed Clinical Psychologist</CardDescription>
         </CardHeader>

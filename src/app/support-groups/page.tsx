@@ -1,5 +1,5 @@
 import GroupCard from '@/components/support/GroupCard';
-import { Users2 } from 'lucide-react';
+import { Users2 as Users2Icon } from 'lucide-react'; // Renamed to avoid conflict if Users2 is used as component name
 
 // Mock data for support groups
 const mockGroups = [
@@ -8,32 +8,24 @@ const mockGroups = [
     name: 'Anxiety Warriors', 
     description: 'Share coping strategies and find understanding for anxiety-related challenges.', 
     memberCount: 128,
-    imageUrl: 'https://placehold.co/600x400.png',
-    imageHint: 'calm nature'
   },
   { 
     id: 'stress-busters', 
     name: 'Stress Busters', 
     description: 'A place to discuss stress management techniques and daily stressors.', 
     memberCount: 97,
-    imageUrl: 'https://placehold.co/600x400.png',
-    imageHint: 'zen garden'
   },
   { 
     id: 'mindfulness-circle', 
     name: 'Mindfulness Circle', 
     description: 'Explore mindfulness practices and share your journey towards presence.', 
     memberCount: 153,
-    imageUrl: 'https://placehold.co/600x400.png',
-    imageHint: 'meditation silhouette'
   },
   { 
     id: 'positive-vibes', 
     name: 'Positive Vibes Tribe', 
     description: 'Focus on positivity, gratitude, and uplifting one another.', 
     memberCount: 210,
-    imageUrl: 'https://placehold.co/600x400.png',
-    imageHint: 'happy people'
   },
 ];
 
@@ -41,7 +33,7 @@ export default function SupportGroupsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center space-x-3">
-        <Users2 className="h-8 w-8 text-primary" />
+        <Users2Icon className="h-8 w-8 text-primary" />
         <h1 className="text-3xl font-headline font-semibold text-foreground">Support Groups</h1>
       </div>
       <p className="text-lg text-foreground/80">
@@ -55,8 +47,6 @@ export default function SupportGroupsPage() {
             name={group.name}
             description={group.description}
             memberCount={group.memberCount}
-            imageUrl={group.imageUrl}
-            imageHint={group.imageHint}
           />
         ))}
       </div>
