@@ -8,7 +8,7 @@ body {
 
 @layer base {
   :root {
-    --background: 229 34% 63%; /* Lavender/Periwinkle */
+    --background: 229 34% 63%; /* Lavender/Periwinkle - Keeping this for now, can be changed if user wants full theme overhaul */
     --foreground: 0 0% 100%; /* White */
 
     --card: 229 34% 68%; /* Slightly Lighter Lavender */
@@ -17,7 +17,7 @@ body {
     --popover: 229 34% 58%; /* Slightly Darker Lavender for popovers */
     --popover-foreground: 0 0% 100%; /* White */
 
-    --primary: 190 100% 31%; /* Teal */
+    --primary: 234 100% 17%; /* New: #000957 */
     --primary-foreground: 0 0% 100%; /* White */
 
     --secondary: 229 30% 75%; /* Lighter Lavender */
@@ -26,7 +26,7 @@ body {
     --muted: 229 25% 85%; /* Very light Lavender */
     --muted-foreground: 228 40% 45%; /* Muted Dark Blue */
 
-    --accent: 228 52% 24%; /* Dark Blue */
+    --accent: 229 56% 46%; /* New: #344CB7 */
     --accent-foreground: 0 0% 100%; /* White */
 
     --destructive: 0 84.2% 60.2%;
@@ -35,33 +35,27 @@ body {
     --border: 229 25% 55%; /* Darker Lavender for borders */
     --input: 229 34% 72%; /* Slightly Lighter Lavender for input backgrounds for better contrast */
     --input-foreground: 228 52% 24%; /* Dark Blue for input text */
-    --ring: 190 100% 31%; /* Teal for focus rings */
+    --ring: 234 100% 17%; /* New Primary for focus rings */
 
-    --chart-1: 190 100% 31%;
-    --chart-2: 228 52% 24%;
-    --chart-3: 190 80% 45%;
-    --chart-4: 228 40% 35%;
-    --chart-5: 190 70% 55%;
+    --chart-1: 234 100% 17%; /* New Primary */
+    --chart-2: 229 56% 46%; /* New Accent */
+    --chart-3: 234 80% 30%;  /* Lighter variant of new Primary */
+    --chart-4: 229 40% 55%;  /* Lighter, less saturated variant of new Accent */
+    --chart-5: 234 70% 40%;  /* Another lighter variant of new Primary */
     --radius: 0.5rem;
 
     /* Sidebar specific theme */
-    --sidebar-background: 228 45% 30%; /* Darker Blue variant */
+    --sidebar-background: 228 45% 30%; /* Darker Blue variant - keeping this distinct for now */
     --sidebar-foreground: 0 0% 95%;    /* Light text for sidebar */
-    --sidebar-primary: 190 100% 45%;   /* Brighter Teal for active/primary items in sidebar */
+    --sidebar-primary: 234 100% 25%;   /* Brighter version of new Primary */
     --sidebar-primary-foreground: 0 0% 100%; /* White text on sidebar primary */
-    --sidebar-accent: 228 40% 40%;     /* Slightly lighter than sidebar bg for hover */
+    --sidebar-accent: 229 56% 55%;     /* Brighter version of new Accent */
     --sidebar-accent-foreground: 0 0% 100%; /* White text on sidebar accent */
     --sidebar-border: 228 45% 25%;     /* Darker border for sidebar elements */
-    --sidebar-ring: 190 100% 31%;      /* Teal for focus rings in sidebar */
+    --sidebar-ring: 234 100% 25%;      /* New Sidebar Primary for focus rings in sidebar */
   }
 
   .dark {
-    /* For dark mode, we can invert or adjust.
-       For now, keeping it consistent with the "light" theme defined above,
-       as the proposal describes a specific light and soothing aesthetic.
-       A full dark theme would require a different color strategy.
-       Let's make dark mode a variation of the specified theme.
-    */
     --background: 228 52% 15%; /* Very Dark Blue */
     --foreground: 0 0% 90%; /* Off-white */
 
@@ -71,8 +65,8 @@ body {
     --popover: 228 50% 18%; /* Slightly darker than card */
     --popover-foreground: 0 0% 90%;
 
-    --primary: 190 100% 45%; /* Brighter Teal */
-    --primary-foreground: 0 0% 10%; /* Dark text for contrast */
+    --primary: 229 56% 46%; /* New: #344CB7 (lighter one for dark mode primary) */
+    --primary-foreground: 0 0% 100%; /* White text for contrast */
 
     --secondary: 228 45% 30%; /* Medium Dark Blue */
     --secondary-foreground: 0 0% 90%;
@@ -80,8 +74,8 @@ body {
     --muted: 228 40% 25%; /* Dark Muted Blue */
     --muted-foreground: 0 0% 60%; /* Greyish text */
 
-    --accent: 190 100% 35%; /* Teal Accent */
-    --accent-foreground: 0 0% 100%;
+    --accent: 234 80% 35%; /* New: Lighter variant of #000957 for dark mode accent */
+    --accent-foreground: 0 0% 100%; /* White */
 
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 98%;
@@ -89,16 +83,17 @@ body {
     --border: 228 45% 25%;
     --input: 228 45% 25%;
     --input-foreground: 0 0% 90%;
-    --ring: 190 100% 45%;
+    --ring: 229 56% 46%; /* Dark mode primary for focus rings */
 
+    /* Sidebar specific theme for dark mode */
     --sidebar-background: 228 55% 12%;
     --sidebar-foreground: 0 0% 90%;
-    --sidebar-primary: 190 100% 45%;
-    --sidebar-primary-foreground: 0 0% 10%;
-    --sidebar-accent: 228 50% 20%;
-    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-primary: 229 56% 55%;   /* Brighter version of dark mode primary */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 234 80% 45%;     /* Brighter version of dark mode accent */
+    --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 228 55% 10%;
-    --sidebar-ring: 190 100% 45%;
+    --sidebar-ring: 229 56% 55%;      /* Dark mode sidebar primary for focus rings */
   }
 }
 
