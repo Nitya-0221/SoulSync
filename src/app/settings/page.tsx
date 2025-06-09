@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
-import { Download, Trash2, ShieldCheck, Bell, UserCog, Watch, LinkIcon, Unlink } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
+import { Download, Trash2, ShieldCheck, Bell, UserCog, Watch, LinkIcon, Unlink, FileText } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
@@ -148,6 +149,18 @@ export default function SettingsPage() {
               Delete Account
             </Button>
           </div>
+          <div className="space-y-3 p-4 border border-border rounded-lg bg-background/30">
+            <Label htmlFor="privacy-policy" className="text-md font-medium text-card-foreground">Privacy Policy & Data Usage</Label>
+            <p className="text-sm text-card-foreground/70">Understand how SoulSync protects your privacy and manages your data. Read our full policy for details.</p>
+            <Button 
+              variant="outline" 
+              className="border-primary text-primary hover:bg-primary/10" 
+              onClick={() => toast({ title: "Navigating to Privacy Policy", description: "This would open the privacy policy document."})}
+            >
+              <FileText className="mr-2 h-4 w-4" />
+              View Privacy Policy
+            </Button>
+          </div>
         </CardContent>
       </Card>
 
@@ -160,6 +173,14 @@ export default function SettingsPage() {
           <CardDescription className="text-card-foreground/80">Manage your notification preferences.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          <div className="flex items-center justify-between p-4 border border-border rounded-lg bg-background/30">
+            <div>
+              <Label htmlFor="master-notifications" className="font-medium text-card-foreground text-base">Enable All Notifications</Label>
+              <p className="text-sm text-card-foreground/70">Toggle all app notifications on or off globally.</p>
+            </div>
+            <Switch id="master-notifications" defaultChecked className="data-[state=checked]:bg-primary" />
+          </div>
+          <Separator className="my-2" /> 
           <div className="flex items-center justify-between p-4 border border-border rounded-lg">
             <div>
               <Label htmlFor="intervention-suggestions" className="font-medium text-card-foreground text-base">Intervention Suggestions</Label>
