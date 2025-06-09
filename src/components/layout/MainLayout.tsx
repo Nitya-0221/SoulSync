@@ -1,10 +1,9 @@
 
-
 import { UserCircle } from 'lucide-react';
 import Logo from '../Logo';
 import SidebarNav from './SidebarNav'; 
 import MobileSheetNav from './MobileSheetNav';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 
@@ -42,9 +41,8 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-10 w-10 rounded-full">
                 <Avatar className="h-10 w-10 border border-primary">
-                  {/* AvatarImage removed to always show fallback */}
-                  <AvatarFallback>
-                    <UserCircle className="h-10 w-10 text-primary" />
+                  <AvatarFallback className="bg-muted">
+                    <UserCircle className="h-7 w-7 text-primary" />
                   </AvatarFallback>
                 </Avatar>
               </Button>

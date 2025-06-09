@@ -52,8 +52,8 @@ export default function SettingsPage() {
     });
   };
 
-  const wearableServices: { id: keyof WearableStatus; name: string }[] = [
-    { id: 'fitbit', name: 'Fitbit' },
+  const wearableServices: { id: keyof WearableStatus; name: string; icon?: React.ElementType }[] = [
+    { id: 'fitbit', name: 'Fitbit' }, // Could add specific icons if available or generic Watch icon
     { id: 'appleHealth', name: 'Apple Health' },
     { id: 'garmin', name: 'Garmin Watch' },
   ];
@@ -77,17 +77,24 @@ export default function SettingsPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           {wearableServices.map(service => (
-            <div key={service.id} className="flex items-center justify-between p-3 border border-border rounded-md">
-              <div>
-                <Label htmlFor={`wearable-${service.id}`} className="font-medium text-card-foreground">{service.name}</Label>
-                <p className={cn("text-sm", wearableStatus[service.id] ? 'text-green-600 dark:text-green-400' : 'text-card-foreground/70')}>
-                  Status: {wearableStatus[service.id] ? 'Connected' : 'Disconnected'}
-                </p>
+            <div key={service.id} className="flex items-center justify-between p-4 border border-border rounded-lg bg-background/30">
+              <div className="flex items-center space-x-3">
+                {service.icon ? <service.icon className="h-6 w-6 text-primary" /> : <Watch className="h-6 w-6 text-muted-foreground" /> }
+                <div>
+                  <Label htmlFor={`wearable-${service.id}`} className="font-medium text-card-foreground text-base">{service.name}</Label>
+                  <p className={cn("text-sm", wearableStatus[service.id] ? 'text-green-600 dark:text-green-400' : 'text-card-foreground/70')}>
+                    Status: {wearableStatus[service.id] ? 'Connected' : 'Disconnected'}
+                  </p>
+                </div>
               </div>
               <Button 
                 onClick={() => toggleWearableConnection(service.id)} 
-                variant={wearableStatus[service.id] ? "destructive" : "outline"}
-                className={wearableStatus[service.id] ? "bg-destructive/80 hover:bg-destructive text-destructive-foreground" : "border-primary text-primary hover:bg-primary/10"}
+                variant={wearableStatus[service.id] ? "outline" : "default"}
+                className={cn(
+                  wearableStatus[service.id] 
+                    ? "border-destructive text-destructive hover:bg-destructive/10" 
+                    : "bg-primary hover:bg-primary/90 text-primary-foreground"
+                )}
               >
                 {wearableStatus[service.id] ? <Unlink className="mr-2 h-4 w-4" /> : <LinkIcon className="mr-2 h-4 w-4" />}
                 {wearableStatus[service.id] ? 'Disconnect' : 'Connect'}
@@ -112,7 +119,7 @@ export default function SettingsPage() {
               SoulSync uses end-to-end encryption for all your sensitive data. You have full control over your information.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 border border-border rounded-md">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 border border-border rounded-lg">
             <div>
               <Label htmlFor="export-data" className="text-md font-medium text-card-foreground">Export Your Data</Label>
               <p className="text-sm text-card-foreground/70">Download all your journal entries and app data.</p>
@@ -122,7 +129,7 @@ export default function SettingsPage() {
               Export Data
             </Button>
           </div>
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 border border-destructive/50 rounded-md bg-destructive/5">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 border border-destructive/50 rounded-lg bg-destructive/5">
              <div>
               <Label htmlFor="delete-account" className="text-md font-medium text-destructive">Delete Your Account</Label>
               <p className="text-sm text-destructive/80">This action is permanent and cannot be undone.</p>
@@ -144,22 +151,23 @@ export default function SettingsPage() {
           <CardDescription className="text-card-foreground/80">Manage your notification preferences.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex items-center justify-between p-3 border border-border rounded-md">
+          <div className="flex items-center justify-between p-4 border border-border rounded-lg">
             <div>
-              <Label htmlFor="intervention-suggestions" className="font-medium text-card-foreground">Intervention Suggestions</Label>
+              <Label htmlFor="intervention-suggestions" className="font-medium text-card-foreground text-base">Intervention Suggestions</Label>
               <p className="text-sm text-card-foreground/70">Receive notifications for personalized coping strategies.</p>
             </div>
             <Switch id="intervention-suggestions" defaultChecked className="data-[state=checked]:bg-primary" />
           </div>
-          <div className="flex items-center justify-between p-3 border border-border rounded-md">
+          <div className="flex items-center justify-between p-4 border border-border rounded-lg">
             <div>
-              <Label htmlFor="group-activity" className="font-medium text-card-foreground">Support Group Activity</Label>
+              <Label htmlFor="group-activity" className="font-medium text-card-foreground text-base">Support Group Activity</Label>
               <p className="text-sm text-card-foreground/70">Get notified about new messages in your groups.</p>
             </div>
             <Switch id="group-activity" className="data-[state=checked]:bg-primary"/>
           </div>
         </CardContent>
       </Card>
+
        <Card className="bg-card text-card-foreground shadow-lg">
         <CardHeader>
           <CardTitle className="text-xl">Account Information</CardTitle>

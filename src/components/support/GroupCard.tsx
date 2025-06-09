@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -12,13 +13,13 @@ interface GroupCardProps {
 
 export default function GroupCard({ id, name, description, memberCount }: GroupCardProps) {
   return (
-    <Card className="flex flex-col h-full bg-card text-card-foreground shadow-lg overflow-hidden transition-all hover:shadow-xl">
-      <div className="relative w-full h-40 bg-muted flex items-center justify-center">
-        <Users2 className="h-20 w-20 text-primary/70" />
+    <Card className="flex flex-col h-full bg-card text-card-foreground shadow-lg overflow-hidden transition-all hover:shadow-xl hover:border-primary/50">
+      <div className="relative w-full h-36 bg-muted flex items-center justify-center border-b border-border">
+        <Users2 className="h-20 w-20 text-primary/60" />
       </div>
-      <CardHeader>
+      <CardHeader className="pt-4">
         <CardTitle className="text-xl text-primary">{name}</CardTitle>
-        <CardDescription className="text-card-foreground/80 min-h-[3rem]">{description}</CardDescription>
+        <CardDescription className="text-card-foreground/80 min-h-[3rem] line-clamp-2">{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex-grow">
         <div className="flex items-center text-sm text-card-foreground/70">

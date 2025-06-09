@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -13,8 +14,8 @@ interface WearableDataCardProps {
 const WearableDataCard = ({ title, icon: Icon, value, details, trend }: WearableDataCardProps) => {
   
   const trendColorClass = () => {
-    if (trend === 'increasing') return 'text-destructive'; // Typically red for negative increase
-    if (trend === 'decreasing') return 'text-green-500 dark:text-green-400'; // Green for positive decrease
+    if (trend === 'increasing') return 'text-destructive'; 
+    if (trend === 'decreasing') return 'text-green-500 dark:text-green-400';
     return 'text-card-foreground/80'; // Neutral
   };
 

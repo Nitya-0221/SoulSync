@@ -1,5 +1,6 @@
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Smile, Frown, Meh, AlertTriangle, Lightbulb } from 'lucide-react'; // Using more varied icons
+import { Smile, Frown, Meh, AlertTriangle, Lightbulb } from 'lucide-react'; 
 
 interface CurrentMoodWidgetProps {
   mood?: 'positive' | 'neutral' | 'negative' | 'distress';
@@ -33,7 +34,7 @@ const CurrentMoodWidget = ({ mood = 'neutral', message = "Let's check in.", inte
         {!intervention && mood === 'neutral' && (
           <p className="text-sm text-card-foreground/80">No immediate concerns detected. Keep up the self-awareness!</p>
         )}
-         {!intervention && mood !== 'neutral' && !mood.includes('distress') && (
+         {!intervention && mood !== 'neutral' && mood !== 'distress' && (
           <p className="text-sm text-card-foreground/80">Consider writing a journal entry to explore your feelings.</p>
         )}
       </CardContent>

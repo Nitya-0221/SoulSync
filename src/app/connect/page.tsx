@@ -1,7 +1,7 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { PhoneOutgoing, Video, MessageSquareHeart, UserCircle } from 'lucide-react';
-import Image from 'next/image';
 
 export default function ConnectPage() {
   return (

@@ -116,8 +116,14 @@ export default function DashboardPage() {
                     axisLine={false} 
                     tickMargin={8} 
                     tickFormatter={(value) => value.slice(0, 3)}
+                    stroke="hsl(var(--foreground))"
                   />
-                  <YAxis tickLine={false} axisLine={false} tickMargin={8} />
+                  <YAxis 
+                    tickLine={false} 
+                    axisLine={false} 
+                    tickMargin={8}
+                    stroke="hsl(var(--foreground))"
+                  />
                   <RechartsTooltip 
                     cursor={false} 
                     content={<ChartTooltipContent indicator="dot" />} 

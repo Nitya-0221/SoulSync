@@ -1,11 +1,12 @@
+
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
 import ChatMessageList, { type Message } from '@/components/support/ChatMessageList';
 import MessageInput from '@/components/support/MessageInput';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Info, UserCircle, Users } from 'lucide-react';
+import { ArrowLeft, Info, Users } from 'lucide-react';
 import Link from 'next/link';
 
 // Mock data - in a real app, this would come from an API
@@ -18,12 +19,12 @@ const mockGroupDetails = {
 
 // Mock current user ID
 const currentUserId = "currentUser123";
-const currentUser = { name: "You", avatar: undefined }; // Removed placeholder avatar URL
+const currentUser = { name: "You", avatar: undefined }; 
 
 const otherUsers = [
-  { id: "user1", name: "Alex P.", avatar: undefined }, // Removed placeholder avatar URL
-  { id: "user2", name: "Sam K.", avatar: undefined }, // Removed placeholder avatar URL
-  { id: "user3", name: "Jordan L.", avatar: undefined }, // Removed placeholder avatar URL
+  { id: "user1", name: "Alex P.", avatar: undefined }, 
+  { id: "user2", name: "Sam K.", avatar: undefined }, 
+  { id: "user3", name: "Jordan L.", avatar: undefined },
 ];
 
 export default function GroupChatPage({ params }: { params: { id: string } }) {
@@ -76,16 +77,17 @@ export default function GroupChatPage({ params }: { params: { id: string } }) {
 
   return (
     <div className="flex flex-col h-full max-h-[calc(100vh-var(--header-height,4rem)-2rem)] bg-background">
-      <header className="flex items-center justify-between p-4 border-b border-border bg-card text-card-foreground rounded-t-lg">
+      <header className="flex items-center justify-between p-4 border-b border-border bg-card text-card-foreground rounded-t-lg shadow-md">
         <div className="flex items-center space-x-3">
           <Button variant="ghost" size="icon" asChild className="text-card-foreground hover:bg-card-foreground/10">
             <Link href="/support-groups">
               <ArrowLeft className="h-5 w-5" />
             </Link>
           </Button>
-          <Avatar className="h-10 w-10">
-            {/* AvatarImage removed to always show fallback */}
-            <AvatarFallback><Users className="h-5 w-5"/></AvatarFallback>
+          <Avatar className="h-10 w-10 border border-primary/30">
+            <AvatarFallback className="bg-muted">
+                <Users className="h-5 w-5 text-primary"/>
+            </AvatarFallback>
           </Avatar>
           <div>
             <h2 className="text-lg font-semibold">{groupInfo.name}</h2>

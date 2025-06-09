@@ -1,24 +1,25 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import { UserCircle } from 'lucide-react';
 
 export interface Message {
   id: string;
-  sender: string; // 'user' or 'other' or a user ID/name
+  sender: string; 
   text: string;
   timestamp: string;
-  avatar?: string; // This can be kept if actual image URLs might be used later
+  avatar?: string; 
   senderName?: string;
 }
 
 interface ChatMessageListProps {
   messages: Message[];
-  currentUserId: string; // To determine if message is from current user
+  currentUserId: string; 
 }
 
 export default function ChatMessageList({ messages, currentUserId }: ChatMessageListProps) {
   return (
-    <div className="space-y-4 p-4 h-[calc(100vh-20rem)] overflow-y-auto rounded-md border border-border bg-card/50">
+    <div className="space-y-4 p-4 h-full overflow-y-auto rounded-b-md border-x border-b border-border bg-card/50 shadow-inner">
       {messages.map((msg) => {
         const isCurrentUser = msg.sender === currentUserId;
         return (
@@ -29,28 +30,26 @@ export default function ChatMessageList({ messages, currentUserId }: ChatMessage
               isCurrentUser ? "ml-auto flex-row-reverse space-x-reverse" : ""
             )}
           >
-            <Avatar className="h-8 w-8">
-              {/* Conditionally render AvatarImage only if msg.avatar is a valid URL, otherwise fallback shows */}
-              {msg.avatar && <AvatarImage src={msg.avatar} alt={msg.senderName || 'User'} />}
-              <AvatarFallback>
-                <UserCircle className="h-8 w-8 text-muted-foreground" />
+            <Avatar className="h-8 w-8 border border-primary/50 shrink-0">
+              <AvatarFallback className={cn(isCurrentUser ? "bg-primary/10" : "bg-secondary/20")}>
+                <UserCircle className={cn("h-6 w-6", isCurrentUser ? "text-primary" : "text-secondary-foreground")} />
               </AvatarFallback>
             </Avatar>
             <div
               className={cn(
-                "p-3 rounded-lg shadow",
+                "p-3 rounded-lg shadow-md",
                 isCurrentUser
                   ? "bg-primary text-primary-foreground"
-                  : "bg-secondary text-secondary-foreground"
+                  : "bg-card text-card-foreground border border-border" // Changed from secondary for better contrast
               )}
             >
               {!isCurrentUser && msg.senderName && (
-                <p className="text-xs font-semibold mb-0.5">{msg.senderName}</p>
+                <p className="text-xs font-semibold mb-0.5 text-primary">{msg.senderName}</p>
               )}
-              <p className="text-sm">{msg.text}</p>
+              <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
               <p className={cn(
-                "text-xs mt-1",
-                isCurrentUser ? "text-primary-foreground/70" : "text-secondary-foreground/70"
+                "text-xs mt-1 text-right",
+                isCurrentUser ? "text-primary-foreground/70" : "text-card-foreground/70"
               )}>
                 {msg.timestamp}
               </p>

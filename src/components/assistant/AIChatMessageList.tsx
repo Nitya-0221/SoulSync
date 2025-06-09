@@ -18,7 +18,7 @@ interface AIChatMessageListProps {
 
 export default function AIChatMessageList({ messages }: AIChatMessageListProps) {
   return (
-    <div className="space-y-4 p-4 h-[calc(100vh-var(--header-height,4rem)-14rem)] overflow-y-auto rounded-md border border-border bg-card/50 shadow-inner">
+    <div className="space-y-4 p-4 h-full overflow-y-auto rounded-b-md border-x border-b border-border bg-card/50 shadow-inner">
       {messages.map((msg) => {
         const isCurrentUser = msg.sender === 'user';
         return (
@@ -29,8 +29,8 @@ export default function AIChatMessageList({ messages }: AIChatMessageListProps) 
               isCurrentUser ? "ml-auto flex-row-reverse space-x-reverse" : ""
             )}
           >
-            <Avatar className="h-8 w-8 border border-primary/50">
-              <AvatarFallback className={cn(isCurrentUser ? "bg-primary/20" : "bg-secondary/20")}>
+            <Avatar className="h-8 w-8 border border-primary/50 shrink-0">
+              <AvatarFallback className={cn(isCurrentUser ? "bg-primary/10" : "bg-accent/10")}>
                 {isCurrentUser ? (
                   <UserCircle className="h-6 w-6 text-primary" />
                 ) : (
@@ -48,7 +48,7 @@ export default function AIChatMessageList({ messages }: AIChatMessageListProps) 
             >
               <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
               <p className={cn(
-                "text-xs mt-1",
+                "text-xs mt-1 text-right",
                 isCurrentUser ? "text-primary-foreground/70" : "text-card-foreground/70"
               )}>
                 {msg.timestamp}
@@ -57,7 +57,7 @@ export default function AIChatMessageList({ messages }: AIChatMessageListProps) 
           </div>
         );
       })}
-      {messages.length === 0 && ( // Should not happen due to initial greeting
+      {messages.length === 0 && ( 
         <div className="text-center text-muted-foreground py-10">
           No messages yet. Ask the AI assistant something!
         </div>

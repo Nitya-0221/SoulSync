@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -25,11 +26,12 @@ export default function JournalPage() {
       
       <JournalEditor onAnalysisComplete={handleAnalysisComplete} />
       
-      {analysisResult && <AnalysisDisplay analysis={analysisResult} />}
+      <AnalysisDisplay analysis={analysisResult} />
       
       {!analysisResult && (
-        <div className="mt-6 p-4 text-center text-foreground/70 border border-dashed border-border rounded-md">
-          Your analysis will appear here once you submit an entry.
+        <div className="mt-6 p-6 text-center text-card-foreground/70 border-2 border-dashed border-border rounded-lg bg-card/50">
+          <p className="text-lg font-medium">Your analysis will appear here.</p>
+          <p className="text-sm">Submit a journal entry above to get started.</p>
         </div>
       )}
     </div>

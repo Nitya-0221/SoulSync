@@ -66,14 +66,13 @@ export default function AIAssistantPage() {
         description: result.errors.userInput.join(', '),
         variant: "destructive",
       });
-       // Optionally add a message to chat or just rely on toast
     }
     setIsLoading(false);
   };
 
   return (
     <div className="flex flex-col h-full max-h-[calc(100vh-var(--header-height,4rem)-2rem)] bg-background">
-      <header className="flex items-center space-x-3 p-4 border-b border-border bg-card text-card-foreground rounded-t-lg">
+      <header className="flex items-center space-x-3 p-4 border-b border-border bg-card text-card-foreground rounded-t-lg shadow-md">
         <Bot className="h-8 w-8 text-primary" />
         <div>
           <h1 className="text-2xl font-headline font-semibold">AI Wellness Companion</h1>

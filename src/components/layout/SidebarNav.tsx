@@ -6,22 +6,20 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import type { LucideProps } from 'lucide-react';
-import { Home, BookOpen, Users, PhoneForwarded, Settings as SettingsIcon, Bot } from 'lucide-react'; // Added Bot
+import { Home, BookOpen, Users, PhoneForwarded, Settings as SettingsIcon, Bot } from 'lucide-react';
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
 
-// Define a type for the icon map
 type IconMap = {
   [key: string]: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>;
 };
 
-// Create the icon map
 const iconMap: IconMap = {
   Home,
   BookOpen,
   Users,
   PhoneForwarded,
   Settings: SettingsIcon,
-  Bot, // Added Bot
+  Bot,
 };
 
 export interface NavItem {
