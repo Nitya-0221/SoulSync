@@ -70,6 +70,9 @@ export default function DashboardPage() {
         <p className="text-lg text-foreground/80">
           Feel seen,even in silence -with SoulSync
         </p>
+        <p className="text-md text-foreground/75 max-w-3xl mx-auto mt-4">
+          SoulSync is your personal companion on the journey to better mental well-being. We help you understand your patterns by integrating data from your wearables, offering a space for private reflection through journaling, and connecting you with supportive communities and professional guidance when you need it. Start exploring your path to a more balanced life today.
+        </p>
       </header>
       
       <section>
