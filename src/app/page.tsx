@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Heart, Moon, Footprints, Activity as ActivityIcon } from 'lucide-react';
+import { Heart, Moon, Footprints, Activity as ActivityIcon, Sparkles } from 'lucide-react';
 import WearableDataCard from '@/components/dashboard/WearableDataCard';
 import JournalQuickWidget from '@/components/dashboard/JournalQuickWidget';
 import CurrentMoodWidget from '@/components/dashboard/CurrentMoodWidget';
@@ -58,8 +58,19 @@ export default function DashboardPage() {
 
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-headline font-semibold text-foreground">Welcome to SoulSync</h1>
+    <div className="space-y-8">
+      <header className="text-center py-6 space-y-2">
+        <div className="flex items-center justify-center space-x-3 text-primary">
+          <Sparkles className="h-10 w-10" />
+          <h1 className="text-4xl font-headline font-bold text-foreground">
+            Welcome to SoulSync
+          </h1>
+          <Sparkles className="h-10 w-10" />
+        </div>
+        <p className="text-lg text-foreground/80">
+          Your companion for a balanced mind and a healthier life.
+        </p>
+      </header>
       
       <section>
         <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground">Wearable Health Data</h2>
