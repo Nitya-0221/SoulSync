@@ -1,15 +1,28 @@
+
 'use client';
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import { Download, Trash2, ShieldCheck, Bell, UserCog } from 'lucide-react';
+import { Download, Trash2, ShieldCheck, Bell, UserCog, Watch, LinkIcon, Unlink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+
+interface WearableStatus {
+  fitbit: boolean;
+  appleHealth: boolean;
+  garmin: boolean;
+}
 
 export default function SettingsPage() {
   const { toast } = useToast();
+  const [wearableStatus, setWearableStatus] = useState<WearableStatus>({
+    fitbit: true,
+    appleHealth: false,
+    garmin: true,
+  });
 
   const handleExportData = () => {
     toast({
@@ -27,6 +40,22 @@ export default function SettingsPage() {
     });
   };
 
+  const toggleWearableConnection = (wearable: keyof WearableStatus) => {
+    setWearableStatus(prev => {
+      const newStatus = !prev[wearable];
+      toast({
+        title: `${wearable.charAt(0).toUpperCase() + wearable.slice(1).replace('Health', ' Health')} ${newStatus ? 'Connected' : 'Disconnected'}`,
+        description: `Successfully ${newStatus ? 'linked with' : 'unlinked from'} ${wearable.charAt(0).toUpperCase() + wearable.slice(1).replace('Health', ' Health')}.`,
+      });
+      return { ...prev, [wearable]: newStatus };
+    });
+  };
+
+  const wearableServices: { id: keyof WearableStatus; name: string }[] = [
+    { id: 'fitbit', name: 'Fitbit' },
+    { id: 'appleHealth', name: 'Apple Health' },
+    { id: 'garmin', name: 'Garmin Watch' },
+  ];
 
   return (
     <div className="space-y-8">
@@ -35,6 +64,38 @@ export default function SettingsPage() {
         <h1 className="text-3xl font-headline font-semibold text-foreground">Settings</h1>
       </div>
 
+      <Card className="bg-card text-card-foreground shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-xl flex items-center">
+            <Watch className="mr-2 h-6 w-6 text-primary" />
+            Wearable Device Integration
+          </CardTitle>
+          <CardDescription className="text-card-foreground/80">
+            Connect your wearable devices to sync health data like heart rate, sleep, and activity levels for more personalized insights.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {wearableServices.map(service => (
+            <div key={service.id} className="flex items-center justify-between p-3 border border-border rounded-md">
+              <div>
+                <Label htmlFor={`wearable-${service.id}`} className="font-medium text-card-foreground">{service.name}</Label>
+                <p className={`text-sm ${wearableStatus[service.id] ? 'text-green-400' : 'text-card-foreground/70'}`}>
+                  Status: {wearableStatus[service.id] ? 'Connected' : 'Disconnected'}
+                </p>
+              </div>
+              <Button 
+                onClick={() => toggleWearableConnection(service.id)} 
+                variant={wearableStatus[service.id] ? "destructive" : "outline"}
+                className={wearableStatus[service.id] ? "bg-destructive/80 hover:bg-destructive text-destructive-foreground" : "border-primary text-primary hover:bg-primary/10"}
+              >
+                {wearableStatus[service.id] ? <Unlink className="mr-2 h-4 w-4" /> : <LinkIcon className="mr-2 h-4 w-4" />}
+                {wearableStatus[service.id] ? 'Disconnect' : 'Connect'}
+              </Button>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+      
       <Card className="bg-card text-card-foreground shadow-lg">
         <CardHeader>
           <CardTitle className="text-xl flex items-center">
