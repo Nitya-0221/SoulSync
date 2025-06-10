@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -35,9 +36,9 @@ export default function MessageInput({ onSendMessage }: MessageInputProps) {
           }
         }}
       />
-      <Button type="submit" disabled={!message.trim()} className="bg-primary hover:bg-primary/90 text-primary-foreground">
-        <Send className="h-5 w-5" />
-        <span className="sr-only">Send</span>
+      <Button type="submit" disabled={!message.trim()} className="bg-primary hover:bg-primary/90 text-primary-foreground w-24">
+        <Send className="h-5 w-5 mr-2" />
+        Send
       </Button>
     </form>
   );
