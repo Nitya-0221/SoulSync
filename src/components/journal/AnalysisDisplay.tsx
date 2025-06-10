@@ -27,7 +27,7 @@ export default function AnalysisDisplay({ analysis }: AnalysisDisplayProps) {
     : 'N/A';
 
   return (
-    <Card className="mt-6 bg-card text-card-foreground shadow-lg">
+    <Card className="mt-6 bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
       <CardHeader>
         <div className="flex items-center space-x-3">
           {getStatusIcon()}

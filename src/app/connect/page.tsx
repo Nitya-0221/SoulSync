@@ -7,14 +7,14 @@ export default function ConnectPage() {
   return (
     <div className="space-y-6 flex flex-col items-center text-center">
       <div className="flex items-center space-x-3">
-        <PhoneOutgoing className="h-10 w-10 text-primary" />
+        <PhoneOutgoing className="h-8 w-8 text-primary" />
         <h1 className="text-3xl font-headline font-semibold text-foreground">Connect with a Counselor</h1>
       </div>
       <p className="text-lg text-muted-foreground max-w-2xl">
         If you're feeling overwhelmed or need professional support, you can connect with a licensed mental health professional. Help is available.
       </p>
 
-      <Card className="w-full max-w-lg bg-card text-card-foreground shadow-xl">
+      <Card className="w-full max-w-lg bg-card text-card-foreground shadow-xl transition-all duration-300 ease-in-out hover:border-primary/30">
         <CardHeader className="items-center">
           <div className="rounded-full border-4 border-primary p-3 bg-muted shadow-md">
             <UserCircle className="h-28 w-28 text-primary" />

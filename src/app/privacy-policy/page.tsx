@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
         Your privacy is important to us. This policy outlines how SoulSync collects, uses, and protects your personal information.
       </p>
 
-      <Card className="bg-card text-card-foreground shadow-lg">
+      <Card className="bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
         <CardHeader>
           <CardTitle className="text-xl flex items-center">
             <ShieldCheck className="mr-2 h-5 w-5 text-primary" />

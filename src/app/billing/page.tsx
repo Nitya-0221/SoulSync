@@ -37,7 +37,7 @@ export default function BillingPage() {
         <h1 className="text-3xl font-headline font-semibold text-foreground">Billing & Subscriptions</h1>
       </div>
 
-      <Card className="bg-card text-card-foreground shadow-lg">
+      <Card className="bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
         <CardHeader>
           <CardTitle className="text-xl flex items-center">
             <Package className="mr-2 h-5 w-5 text-primary" />
@@ -61,7 +61,7 @@ export default function BillingPage() {
         </CardContent>
       </Card>
 
-      <Card className="bg-card text-card-foreground shadow-lg">
+      <Card className="bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
         <CardHeader>
           <CardTitle className="text-xl flex items-center">
             <Wallet className="mr-2 h-5 w-5 text-primary" />
@@ -86,7 +86,7 @@ export default function BillingPage() {
         </CardContent>
       </Card>
 
-      <Card className="bg-card text-card-foreground shadow-lg">
+      <Card className="bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
         <CardHeader>
           <CardTitle className="text-xl flex items-center">
             <History className="mr-2 h-5 w-5 text-primary" />

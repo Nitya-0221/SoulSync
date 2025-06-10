@@ -44,7 +44,7 @@ export default function ContactUsPage() {
       </p>
 
       <div className="grid md:grid-cols-2 gap-8">
-        <Card className="bg-card text-card-foreground shadow-lg">
+        <Card className="bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
           <CardHeader>
             <CardTitle className="text-xl flex items-center">
               <Send className="mr-2 h-5 w-5 text-primary" />
@@ -106,7 +106,7 @@ export default function ContactUsPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card text-card-foreground shadow-lg h-fit">
+        <Card className="bg-card text-card-foreground shadow-lg h-fit transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
           <CardHeader>
             <CardTitle className="text-xl flex items-center">
               <Info className="mr-2 h-5 w-5 text-primary" />

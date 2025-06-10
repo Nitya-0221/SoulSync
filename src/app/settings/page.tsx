@@ -74,10 +74,10 @@ export default function SettingsPage() {
         <h1 className="text-3xl font-headline font-semibold text-foreground">Settings</h1>
       </div>
 
-      <Card className="bg-card text-card-foreground shadow-lg">
+      <Card className="bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
         <CardHeader>
           <CardTitle className="text-xl flex items-center">
-            <Watch className="mr-2 h-6 w-6 text-primary" />
+            <Watch className="mr-2 h-5 w-5 text-primary" />
             Wearable Device Integration
           </CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -115,10 +115,10 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
       
-      <Card className="bg-card text-card-foreground shadow-lg">
+      <Card className="bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
         <CardHeader>
           <CardTitle className="text-xl flex items-center">
-            <ShieldCheck className="mr-2 h-6 w-6 text-primary" />
+            <ShieldCheck className="mr-2 h-5 w-5 text-primary" />
             Privacy & Data
           </CardTitle>
           <CardDescription className="text-muted-foreground">Manage your data and privacy settings.</CardDescription>
@@ -163,10 +163,10 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      <Card className="bg-card text-card-foreground shadow-lg">
+      <Card className="bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
         <CardHeader>
           <CardTitle className="text-xl flex items-center">
-            <Bell className="mr-2 h-6 w-6 text-primary" />
+            <Bell className="mr-2 h-5 w-5 text-primary" />
             Notifications
           </CardTitle>
           <CardDescription className="text-muted-foreground">Manage your notification preferences.</CardDescription>

@@ -13,7 +13,7 @@ export default function TermsOfServicePage() {
         Please read these Terms of Service carefully before using the SoulSync application.
       </p>
 
-      <Card className="bg-card text-card-foreground shadow-lg">
+      <Card className="bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
         <CardHeader>
           <CardTitle className="text-xl flex items-center">
             <Gavel className="mr-2 h-5 w-5 text-primary" />
@@ -39,7 +39,7 @@ export default function TermsOfServicePage() {
           <p className="font-semibold text-destructive">If you are experiencing a crisis or believe you or someone else may be in danger, please contact emergency services or a crisis hotline immediately.</p>
 
           <h2 className="text-lg font-semibold text-card-foreground pt-2">4. Intellectual Property</h2>
-          <p>The Service and its original content (excluding user-provided content), features, and functionality are and will remain the exclusive property of SoulSync and its licensors. Our trademarks and trade dress may not be used in connection with any product or service without the prior written consent of SoulSync.</p>
+          <p>The Service and its original content (excluding user-provided content), features, and functionality are and will remain the exclusive property of SoulSync and its licensors. Our trademarks and trade dress may not be used in connection with any product or service without الصحيفة SoulSync.</p>
           
           <h2 className="text-lg font-semibold text-card-foreground pt-2">5. User Content</h2>
           <p>You retain ownership of any intellectual property rights that you hold in your content (e.g., journal entries). When you upload, submit, store, send or receive content to or through our Service, you give SoulSync a worldwide license to use, host, store, reproduce, modify, create derivative works, communicate, publish, publicly perform, publicly display and distribute such content for the limited purpose of operating, promoting, and improving our Services, and to develop new ones.</p>
