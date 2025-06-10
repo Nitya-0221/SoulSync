@@ -2,13 +2,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Heart, Moon, Footprints, Activity as ActivityIcon, Sparkles, CheckSquare, Smile as SmileIcon, Zap, Link as LinkIcon, CheckCircle, Settings2, ThumbsUp, Brain } from 'lucide-react';
+import { Heart, Moon, Footprints, Activity as ActivityIcon, Sparkles, CheckSquare, Smile as SmileIcon, Zap, Link as LinkIcon, CheckCircle, Settings2, ThumbsUp, Brain, Wind } from 'lucide-react';
 import WearableDataCard from '@/components/dashboard/WearableDataCard';
 import JournalQuickWidget from '@/components/dashboard/JournalQuickWidget';
 import CurrentMoodWidget from '@/components/dashboard/CurrentMoodWidget';
 import InspirationWidget from '@/components/dashboard/InspirationWidget';
 import GoalSettingWidget, { type Goal } from '@/components/dashboard/GoalSettingWidget';
 import MoodLogWidget, { type MoodLog } from '@/components/dashboard/MoodLogWidget';
+import BreathingExerciseWidget from '@/components/dashboard/BreathingExerciseWidget';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -57,7 +58,6 @@ export default function DashboardPage() {
     }));
     setWeeklyActivityData(newChartData);
 
-    // Load mood logs from localStorage (for persistence in prototype)
     const storedMoodLogs = localStorage.getItem('soulSyncMoodLogs');
     if (storedMoodLogs) {
       setMoodLogs(JSON.parse(storedMoodLogs).map((log: MoodLog) => ({...log, timestamp: new Date(log.timestamp)})));
@@ -191,6 +191,7 @@ export default function DashboardPage() {
           <InspirationWidget />
           <MoodLogWidget onMoodLogged={handleMoodLogged} />
           <GoalSettingWidget />
+          <BreathingExerciseWidget />
         </div>
       </section>
 

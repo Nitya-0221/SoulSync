@@ -5,19 +5,21 @@ import { useFormState } from 'react-dom';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { analyzeJournalEntry, type JournalAnalysisState } from '@/lib/actions/journal';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Send } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 
 interface JournalEditorProps {
   onAnalysisComplete: (analysis: JournalAnalysisState['analysis']) => void;
+  initialEntryText?: string;
 }
 
-export default function JournalEditor({ onAnalysisComplete }: JournalEditorProps) {
+export default function JournalEditor({ onAnalysisComplete, initialEntryText }: JournalEditorProps) {
   const initialState: JournalAnalysisState | undefined = undefined;
   const [state, formAction] = useFormState(analyzeJournalEntry, initialState);
   const { toast } = useToast();
+  const [currentEntryText, setCurrentEntryText] = useState(initialEntryText || '');
 
   useEffect(() => {
     if (state?.message) {
@@ -36,7 +38,15 @@ export default function JournalEditor({ onAnalysisComplete }: JournalEditorProps
     if (state?.analysis) {
       onAnalysisComplete(state.analysis);
     }
+     // Clear text area if submission was successful (no errors)
+    if (state && !state.errors) {
+      setCurrentEntryText('');
+    }
   }, [state, toast, onAnalysisComplete]);
+
+  useEffect(() => {
+    setCurrentEntryText(initialEntryText || '');
+  }, [initialEntryText]);
 
   return (
     <form action={formAction} className="space-y-6">
@@ -49,6 +59,8 @@ export default function JournalEditor({ onAnalysisComplete }: JournalEditorProps
           rows={10}
           className="w-full bg-input text-input-foreground placeholder:text-input-foreground/70"
           aria-describedby="entryText-error"
+          value={currentEntryText}
+          onChange={(e) => setCurrentEntryText(e.target.value)}
         />
         {state?.errors?.entryText && (
           <p id="entryText-error" className="text-sm text-destructive mt-1">
