@@ -2,11 +2,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Heart, Moon, Footprints, Activity as ActivityIcon, Sparkles, CheckSquare, Smile } from 'lucide-react';
+import { Heart, Moon, Footprints, Activity as ActivityIcon, Sparkles, CheckSquare, Smile, Zap, Link as LinkIcon, CheckCircle, Settings2 } from 'lucide-react';
 import WearableDataCard from '@/components/dashboard/WearableDataCard';
 import JournalQuickWidget from '@/components/dashboard/JournalQuickWidget';
 import CurrentMoodWidget from '@/components/dashboard/CurrentMoodWidget';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip as RechartsTooltip } from 'recharts';
 import { ChartContainer, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 
@@ -74,6 +76,51 @@ export default function DashboardPage() {
           SoulSync is your personal companion on the journey to better mental well-being. We help you understand your patterns by integrating data from your wearables, offering a space for private reflection through journaling, and connecting you with supportive communities and professional guidance when you need it. Start exploring your path to a more balanced life today.
         </p>
       </header>
+
+      <section>
+        <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground flex items-center">
+          <LinkIcon className="mr-3 h-7 w-7 text-primary" />
+          Connect & Sync Your Devices
+        </h2>
+        <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
+          <CardHeader>
+            <div className="flex items-center space-x-2">
+              <Zap className="h-6 w-6 text-primary" />
+              <CardTitle className="text-xl">Unlock Personalized Insights</CardTitle>
+            </div>
+            <CardDescription className="text-muted-foreground pt-1">
+              Link your smart watch, fitness tracker, or health ring to SoulSync via Bluetooth. Gain a deeper understanding of your well-being by allowing us to analyze your real-time health data.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <ul className="list-none space-y-2 text-sm text-card-foreground/90">
+              <li className="flex items-start">
+                <CheckCircle className="mr-2 mt-0.5 h-5 w-5 text-primary flex-shrink-0" />
+                <span>Personalized analysis based on your heart rate, sleep, and activity patterns.</span>
+              </li>
+              <li className="flex items-start">
+                <CheckCircle className="mr-2 mt-0.5 h-5 w-5 text-primary flex-shrink-0" />
+                <span>Identify correlations between your lifestyle habits and emotional state.</span>
+              </li>
+              <li className="flex items-start">
+                <CheckCircle className="mr-2 mt-0.5 h-5 w-5 text-primary flex-shrink-0" />
+                <span>Receive more tailored suggestions and wellness interventions.</span>
+              </li>
+            </ul>
+            <p className="text-xs text-muted-foreground">
+              SoulSync uses a secure Bluetooth connection to sync data from compatible devices. Your privacy is our priority.
+            </p>
+          </CardContent>
+          <CardFooter>
+            <Button asChild className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground">
+              <Link href="/settings">
+                <Settings2 className="mr-2 h-5 w-5" />
+                Connect Your Devices
+              </Link>
+            </Button>
+          </CardFooter>
+        </Card>
+      </section>
       
       <section>
         <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground">Wearable Health Data</h2>
@@ -160,3 +207,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+
