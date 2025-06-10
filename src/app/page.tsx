@@ -184,13 +184,13 @@ export default function DashboardPage() {
           <Brain className="mr-3 h-7 w-7 text-primary" />
           Engage &amp; Reflect
         </h2>
-        <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
+        <p className="text-muted-foreground mb-6 -mt-2 max-w-3xl">
+          Discover tools to enhance your self-awareness, foster positive habits, and find daily encouragement. These features are designed to help you actively participate in your mental wellness journey.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <InspirationWidget />
           <MoodLogWidget onMoodLogged={handleMoodLogged} />
-          {/* GoalSettingWidget is md:col-span-2, so it might need its own row or careful placement. Let's make this section flexible. */}
-        </div>
-        <div className="grid gap-6 mt-6">
-           <GoalSettingWidget />
+          <GoalSettingWidget />
         </div>
       </section>
 
