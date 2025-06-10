@@ -89,7 +89,7 @@ export default function DashboardPage() {
               <CardTitle className="text-xl">Unlock Personalized Insights</CardTitle>
             </div>
             <CardDescription className="text-muted-foreground pt-1">
-              Link your smart watch, fitness tracker, or health ring to SoulSync via Bluetooth. Gain a deeper understanding of your well-being by allowing us to analyze your real-time health data.
+              Link your smart watch, fitness tracker, or health ring to SoulSync using a secure Bluetooth connection. By syncing your health data such as heart rate, sleep patterns, and activity levels, SoulSync can provide you with more personalized insights and a deeper understanding of your overall well-being.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -206,4 +206,3 @@ export default function DashboardPage() {
       </section>
     </div>
   );
-}
