@@ -167,12 +167,12 @@ export default function DashboardPage() {
         <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
           <CardHeader>
             <CardTitle className="text-xl flex items-center">
-              <ActivityIcon className="mr-2 h-6 w-6 text-primary" />
+              <ActivityIcon className="mr-2 h-7 w-7 text-primary" />
               Weekly Activity
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-muted-foreground mb-4">A visual representation of your activity levels throughout the week.</p>
+            <p className="text-muted-foreground mb-4">Track your weekly activity trends at a glance. Understanding your patterns can help you stay motivated and make informed decisions about your physical well-being, contributing positively to your mental clarity.</p>
             {weeklyActivityData.length > 0 ? (
               <ChartContainer config={chartConfig} className="h-[250px] w-full">
                 <BarChart accessibilityLayer data={weeklyActivityData} margin={{ top: 5, right: 20, left: -20, bottom: 5 }}>
@@ -206,3 +206,4 @@ export default function DashboardPage() {
       </section>
     </div>
   );
+
