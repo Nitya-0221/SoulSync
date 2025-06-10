@@ -112,7 +112,11 @@ const GoalSettingWidget = () => {
             onKeyPress={(e) => e.key === 'Enter' && handleAddGoal()}
             className="bg-input text-input-foreground"
           />
-          <Button onClick={handleAddGoal} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+          <Button 
+            onClick={handleAddGoal} 
+            className="bg-primary hover:bg-primary/90 text-primary-foreground"
+            aria-label="Add new goal"
+          >
             <PlusCircle className="h-5 w-5" />
           </Button>
         </div>
@@ -130,6 +134,7 @@ const GoalSettingWidget = () => {
                 id={`goal-${goal.id}`}
                 checked={goal.isCompleted}
                 onCheckedChange={() => toggleGoalCompletion(goal.id)}
+                aria-labelledby={`goal-text-${goal.id}`}
               />
               {editingGoalId === goal.id ? (
                 <Input 
@@ -139,9 +144,11 @@ const GoalSettingWidget = () => {
                   onKeyPress={(e) => e.key === 'Enter' && handleSaveEdit()}
                   autoFocus
                   className="flex-grow h-8 bg-input text-input-foreground"
+                  aria-label={`Edit goal text for: ${goal.text}`}
                 />
               ) : (
                 <label
+                  id={`goal-text-${goal.id}`}
                   htmlFor={`goal-${goal.id}`}
                   className={`flex-grow text-sm cursor-pointer ${goal.isCompleted ? 'line-through text-muted-foreground' : 'text-card-foreground'}`}
                 >
@@ -149,11 +156,23 @@ const GoalSettingWidget = () => {
                 </label>
               )}
               {editingGoalId !== goal.id && (
-                 <Button variant="ghost" size="icon" onClick={() => handleEditGoal(goal)} className="h-7 w-7 text-muted-foreground hover:text-primary">
+                 <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    onClick={() => handleEditGoal(goal)} 
+                    className="h-7 w-7 text-muted-foreground hover:text-primary"
+                    aria-label={`Edit goal: ${goal.text}`}
+                  >
                     <Edit3 className="h-4 w-4" />
                  </Button>
               )}
-              <Button variant="ghost" size="icon" onClick={() => handleDeleteGoal(goal.id)} className="h-7 w-7 text-muted-foreground hover:text-destructive">
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                onClick={() => handleDeleteGoal(goal.id)} 
+                className="h-7 w-7 text-muted-foreground hover:text-destructive"
+                aria-label={`Delete goal: ${goal.text}`}
+              >
                 <Trash2 className="h-4 w-4" />
               </Button>
             </div>
