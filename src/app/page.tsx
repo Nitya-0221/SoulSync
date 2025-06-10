@@ -84,7 +84,7 @@ export default function DashboardPage() {
           <Sparkles className="h-10 w-10" />
         </div>
         <p className="text-lg text-muted-foreground">
-          Feel seen,even in silence -with SoulSync
+          Feel seen, even in silence—with SoulSync.
         </p>
         <p className="text-md text-muted-foreground max-w-3xl mx-auto mt-4">
           SoulSync is your personal companion on the journey to better mental well-being. We help you understand your patterns by integrating data from your wearables, offering a space for private reflection through journaling, and connecting you with supportive communities and professional guidance when you need it. Start exploring your path to a more balanced life today.
@@ -103,7 +103,7 @@ export default function DashboardPage() {
               <CardTitle className="text-xl">Unlock Personalized Insights</CardTitle>
             </div>
             <CardDescription className="text-primary-foreground/80 pt-1">
-              Link your smart watch, fitness tracker, or health ring to SoulSync using a secure Bluetooth connection. By syncing your health data such as heart rate, sleep patterns, and activity levels, SoulSync can provide you with more personalized insights and a deeper understanding of your overall well-being.
+              Link your smart watch, fitness tracker, or health ring to SoulSync. By syncing health data like heart rate, sleep patterns, and activity levels, SoulSync offers personalized insights and a deeper understanding of your well-being.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">

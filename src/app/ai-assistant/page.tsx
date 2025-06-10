@@ -14,7 +14,7 @@ export default function AIAssistantPage() {
     {
       id: '0',
       sender: 'ai',
-      text: "Hello! I'm SoulSync AI, your friendly wellness companion. How can I help you today?",
+      text: "Hello! I'm SoulSync AI, your friendly wellness companion. How can I support you today?",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     }
   ]);
