@@ -107,7 +107,7 @@ export default function DashboardPage() {
                 <span>Receive more tailored suggestions and wellness interventions.</span>
               </li>
             </ul>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground pt-2">
               SoulSync uses a secure Bluetooth connection to sync data from compatible devices. Your privacy is our priority.
             </p>
           </CardContent>
@@ -207,4 +207,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
