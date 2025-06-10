@@ -82,37 +82,37 @@ export default function DashboardPage() {
           <LinkIcon className="mr-3 h-7 w-7 text-primary" />
           Connect & Sync Your Devices
         </h2>
-        <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
+        <Card className="shadow-lg bg-primary text-primary-foreground transition-all duration-300 ease-in-out hover:shadow-xl">
           <CardHeader>
             <div className="flex items-center space-x-2">
-              <Zap className="h-6 w-6 text-primary" />
+              <Zap className="h-6 w-6 text-primary-foreground" />
               <CardTitle className="text-xl">Unlock Personalized Insights</CardTitle>
             </div>
-            <CardDescription className="text-muted-foreground pt-1">
+            <CardDescription className="text-primary-foreground/80 pt-1">
               Link your smart watch, fitness tracker, or health ring to SoulSync using a secure Bluetooth connection. By syncing your health data such as heart rate, sleep patterns, and activity levels, SoulSync can provide you with more personalized insights and a deeper understanding of your overall well-being.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <ul className="list-none space-y-2 text-sm text-card-foreground/90">
+            <ul className="list-none space-y-2 text-sm">
               <li className="flex items-start">
-                <CheckCircle className="mr-2 mt-0.5 h-5 w-5 text-primary flex-shrink-0" />
-                <span>Personalized analysis based on your heart rate, sleep, and activity patterns.</span>
+                <CheckCircle className="mr-2 mt-0.5 h-5 w-5 text-primary-foreground flex-shrink-0" />
+                <span className="text-primary-foreground/90">Personalized analysis based on your heart rate, sleep, and activity patterns.</span>
               </li>
               <li className="flex items-start">
-                <CheckCircle className="mr-2 mt-0.5 h-5 w-5 text-primary flex-shrink-0" />
-                <span>Identify correlations between your lifestyle habits and emotional state.</span>
+                <CheckCircle className="mr-2 mt-0.5 h-5 w-5 text-primary-foreground flex-shrink-0" />
+                <span className="text-primary-foreground/90">Identify correlations between your lifestyle habits and emotional state.</span>
               </li>
               <li className="flex items-start">
-                <CheckCircle className="mr-2 mt-0.5 h-5 w-5 text-primary flex-shrink-0" />
-                <span>Receive more tailored suggestions and wellness interventions.</span>
+                <CheckCircle className="mr-2 mt-0.5 h-5 w-5 text-primary-foreground flex-shrink-0" />
+                <span className="text-primary-foreground/90">Receive more tailored suggestions and wellness interventions.</span>
               </li>
             </ul>
-            <p className="text-xs text-muted-foreground pt-2">
+            <p className="text-xs text-primary-foreground/70 pt-2">
               SoulSync uses a secure Bluetooth connection to sync data from compatible devices. Your privacy is our priority.
             </p>
           </CardContent>
           <CardFooter>
-            <Button asChild className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground">
+            <Button asChild className="w-full sm:w-auto bg-primary-foreground text-primary hover:bg-primary-foreground/90">
               <Link href="/settings">
                 <Settings2 className="mr-2 h-5 w-5" />
                 Connect Your Devices
