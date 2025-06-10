@@ -128,7 +128,7 @@ const BreathingExerciseWidget = () => {
           Mindful Moment
         </CardTitle>
         <CardDescription className="text-muted-foreground">
-          Follow this simple breathing exercise to find calm.
+          Follow this simple breathing exercise to find calm and center yourself. A few moments of focused breathing can make a difference.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col items-center justify-center space-y-6 flex-grow py-8">
