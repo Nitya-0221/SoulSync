@@ -10,7 +10,6 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { useToast } from '@/hooks/use-toast';
 
 export interface NavItem {
   href: string;
@@ -29,7 +28,6 @@ const navItems: NavItem[] = [
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const [currentYear, setCurrentYear] = useState<number | null>(null);
-  const { toast } = useToast();
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
@@ -111,26 +109,26 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
         <div>
           <Button
             variant="link"
+            asChild
             className="px-1 h-auto text-xs text-muted-foreground hover:text-primary hover:no-underline"
-            onClick={() => toast({ title: "Navigation", description: "This would take you to the Privacy Policy page." })}
           >
-            Privacy Policy
+            <Link href="/privacy-policy">Privacy Policy</Link>
           </Button>
           <span className="mx-1 text-muted-foreground/80">·</span>
           <Button
             variant="link"
+            asChild
             className="px-1 h-auto text-xs text-muted-foreground hover:text-primary hover:no-underline"
-            onClick={() => toast({ title: "Navigation", description: "This would take you to the Terms of Service page." })}
           >
-            Terms of Service
+            <Link href="/terms-of-service">Terms of Service</Link>
           </Button>
           <span className="mx-1 text-muted-foreground/80">·</span>
           <Button
             variant="link"
+            asChild
             className="px-1 h-auto text-xs text-muted-foreground hover:text-primary hover:no-underline"
-            onClick={() => toast({ title: "Navigation", description: "This would take you to a Contact Us page or modal." })}
           >
-            Contact Us
+            <Link href="/contact-us">Contact Us</Link>
           </Button>
         </div>
         <p className="max-w-3xl mx-auto text-balance leading-relaxed">
