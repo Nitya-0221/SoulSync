@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
 
 export interface NavItem {
   href: string;
@@ -28,6 +29,7 @@ const navItems: NavItem[] = [
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const [currentYear, setCurrentYear] = useState<number | null>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
@@ -105,9 +107,42 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
           {children}
         </main>
       </div>
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border/40">
-        {currentYear && <p>© {currentYear} SoulSync. All rights reserved.</p>}
-        {!currentYear && <p>&nbsp;</p>} {/* Placeholder for height consistency before year loads */}
+      <footer className="p-6 text-center text-xs text-muted-foreground border-t border-border/40 space-y-4">
+        <div>
+          <Button
+            variant="link"
+            className="px-1 h-auto text-xs text-muted-foreground hover:text-primary hover:no-underline"
+            onClick={() => toast({ title: "Navigation", description: "This would take you to the Privacy Policy page." })}
+          >
+            Privacy Policy
+          </Button>
+          <span className="mx-1 text-muted-foreground/80">·</span>
+          <Button
+            variant="link"
+            className="px-1 h-auto text-xs text-muted-foreground hover:text-primary hover:no-underline"
+            onClick={() => toast({ title: "Navigation", description: "This would take you to the Terms of Service page." })}
+          >
+            Terms of Service
+          </Button>
+          <span className="mx-1 text-muted-foreground/80">·</span>
+          <Button
+            variant="link"
+            className="px-1 h-auto text-xs text-muted-foreground hover:text-primary hover:no-underline"
+            onClick={() => toast({ title: "Navigation", description: "This would take you to a Contact Us page or modal." })}
+          >
+            Contact Us
+          </Button>
+        </div>
+        <p className="max-w-3xl mx-auto text-balance leading-relaxed">
+          <strong>Disclaimer:</strong> SoulSync is designed for wellness tracking and emotional support. It is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay in seeking it because of something you have read on this application. If you are in a crisis or any other person may be in danger - don't use this site. Please seek immediate help from emergency services or a crisis hotline.
+        </p>
+        <div>
+          {currentYear ? (
+            <p>© {currentYear} SoulSync. All Rights Reserved.</p>
+          ) : (
+            <p>&nbsp;</p> 
+          )}
+        </div>
       </footer>
     </div>
   );
