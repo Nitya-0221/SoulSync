@@ -19,7 +19,7 @@ import { ChartContainer, ChartTooltipContent, type ChartConfig } from '@/compone
 
 const mockMoodAnalysis = {
   mood: 'positive', 
-  message: 'Feeling calm and collected today.',
+  // message prop for CurrentMoodWidget will be overridden by dynamic text
   intervention: 'Continue practicing mindfulness. Maybe try a short walk.'
 };
 
@@ -93,13 +93,13 @@ export default function DashboardPage() {
 
       <section>
         <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground flex items-center">
-          <LinkIcon className="mr-3 h-7 w-7 text-primary" />
+          <Zap className="mr-3 h-7 w-7 text-primary" /> {/* Changed icon here */}
           Connect &amp; Sync Your Devices
         </h2>
         <Card className="shadow-lg bg-primary text-primary-foreground transition-all duration-300 ease-in-out hover:shadow-xl">
           <CardHeader>
             <div className="flex items-center space-x-2">
-              <Zap className="h-6 w-6 text-primary-foreground" />
+              <Zap className="h-6 w-6 text-primary-foreground" /> {/* Added icon here */}
               <CardTitle className="text-xl">Unlock Personalized Insights</CardTitle>
             </div>
             <CardDescription className="text-primary-foreground/80 pt-1">
@@ -173,7 +173,6 @@ export default function DashboardPage() {
           <JournalQuickWidget />
           <CurrentMoodWidget 
             mood={moodAnalysis?.mood as any} 
-            message={moodAnalysis?.message}
             intervention={moodAnalysis?.intervention}
           />
         </div>
@@ -242,3 +241,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+
