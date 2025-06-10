@@ -187,7 +187,7 @@ export default function DashboardPage() {
         <p className="text-muted-foreground mb-6 -mt-2 max-w-3xl">
           Discover tools to enhance your self-awareness, foster positive habits, and find daily encouragement. These features are designed to help you actively participate in your mental wellness journey.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <InspirationWidget />
           <MoodLogWidget onMoodLogged={handleMoodLogged} />
           <GoalSettingWidget />
