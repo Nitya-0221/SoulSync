@@ -2,23 +2,26 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Heart, Moon, Footprints, Activity as ActivityIcon, Sparkles, CheckSquare, Smile, Zap, Link as LinkIcon, CheckCircle, Settings2 } from 'lucide-react';
+import { Heart, Moon, Footprints, Activity as ActivityIcon, Sparkles, CheckSquare, Smile as SmileIcon, Zap, Link as LinkIcon, CheckCircle, Settings2, ThumbsUp, Brain } from 'lucide-react';
 import WearableDataCard from '@/components/dashboard/WearableDataCard';
 import JournalQuickWidget from '@/components/dashboard/JournalQuickWidget';
 import CurrentMoodWidget from '@/components/dashboard/CurrentMoodWidget';
+import InspirationWidget from '@/components/dashboard/InspirationWidget';
+import GoalSettingWidget, { type Goal } from '@/components/dashboard/GoalSettingWidget';
+import MoodLogWidget, { type MoodLog } from '@/components/dashboard/MoodLogWidget';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip as RechartsTooltip } from 'recharts';
 import { ChartContainer, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 
-// Mock AI analysis result - in a real app, this would come from APIs/backend
+
 const mockMoodAnalysis = {
-  mood: 'positive', // 'neutral', 'negative', 'distress'
+  mood: 'positive', 
   message: 'Feeling calm and collected today.',
   intervention: 'Continue practicing mindfulness. Maybe try a short walk.'
 };
-// const mockMoodAnalysis = null; // To test initial state
+
 
 const initialWearableData = {
   heartRate: { current: 72, avgToday: 75, trend: 'stable' },
@@ -38,25 +41,36 @@ export default function DashboardPage() {
   const [wearableData, setWearableData] = useState(initialWearableData);
   const [weeklyActivityData, setWeeklyActivityData] = useState<Array<{ day: string; activity: number }>>([]);
   const [moodAnalysis, setMoodAnalysis] = useState(mockMoodAnalysis);
+  const [moodLogs, setMoodLogs] = useState<MoodLog[]>([]); // For new MoodLogWidget
 
   useEffect(() => {
-    // Simulate fetching/updating data on mount or when certain conditions change
-    // For example, updating wearable data with some randomness
     setWearableData(prev => ({
       ...prev,
       heartRate: { ...prev.heartRate, current: 65 + Math.floor(Math.random() * 20) },
       activity: { ...prev.activity, steps: 7000 + Math.floor(Math.random() * 3000) },
     }));
 
-    // Generate random chart data
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const newChartData = days.map(day => ({
       day,
-      activity: Math.floor(Math.random() * 120) + 20, // Activity between 20 and 140
+      activity: Math.floor(Math.random() * 120) + 20, 
     }));
     setWeeklyActivityData(newChartData);
 
+    // Load mood logs from localStorage (for persistence in prototype)
+    const storedMoodLogs = localStorage.getItem('soulSyncMoodLogs');
+    if (storedMoodLogs) {
+      setMoodLogs(JSON.parse(storedMoodLogs).map((log: MoodLog) => ({...log, timestamp: new Date(log.timestamp)})));
+    }
   }, []);
+
+  const handleMoodLogged = (newLog: MoodLog) => {
+    setMoodLogs(prevLogs => {
+      const updatedLogs = [newLog, ...prevLogs];
+      localStorage.setItem('soulSyncMoodLogs', JSON.stringify(updatedLogs));
+      return updatedLogs;
+    });
+  };
 
 
   return (
@@ -80,7 +94,7 @@ export default function DashboardPage() {
       <section>
         <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground flex items-center">
           <LinkIcon className="mr-3 h-7 w-7 text-primary" />
-          Connect & Sync Your Devices
+          Connect &amp; Sync Your Devices
         </h2>
         <Card className="shadow-lg bg-primary text-primary-foreground transition-all duration-300 ease-in-out hover:shadow-xl">
           <CardHeader>
@@ -123,7 +137,10 @@ export default function DashboardPage() {
       </section>
       
       <section>
-        <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground">Wearable Health Data</h2>
+        <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground flex items-center">
+          <Heart className="mr-3 h-7 w-7 text-primary" />
+          Wearable Health Snapshot
+        </h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <WearableDataCard
             title="Heart Rate"
@@ -150,7 +167,7 @@ export default function DashboardPage() {
       <section>
         <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground flex items-center">
           <CheckSquare className="mr-3 h-7 w-7 text-primary" /> 
-          Daily Check-in & Insights
+          Daily Check-in &amp; AI Insights
         </h2>
         <div className="grid gap-6 md:grid-cols-3">
           <JournalQuickWidget />
@@ -163,11 +180,28 @@ export default function DashboardPage() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground">Activity Overview</h2>
+        <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground flex items-center">
+          <Brain className="mr-3 h-7 w-7 text-primary" />
+          Engage &amp; Reflect
+        </h2>
+        <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
+          <InspirationWidget />
+          <MoodLogWidget onMoodLogged={handleMoodLogged} />
+          {/* GoalSettingWidget is md:col-span-2, so it might need its own row or careful placement. Let's make this section flexible. */}
+        </div>
+        <div className="grid gap-6 mt-6">
+           <GoalSettingWidget />
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-headline font-semibold mb-4 text-foreground flex items-center">
+          <ActivityIcon className="mr-3 h-7 w-7 text-primary" />
+          Activity Overview
+        </h2>
         <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
           <CardHeader>
             <CardTitle className="text-xl flex items-center">
-              <ActivityIcon className="mr-2 h-7 w-7 text-primary" />
               Weekly Activity
             </CardTitle>
           </CardHeader>
@@ -206,4 +240,4 @@ export default function DashboardPage() {
       </section>
     </div>
   );
-
+}

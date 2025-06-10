@@ -20,6 +20,7 @@ export interface NavItem {
 const navItems: NavItem[] = [
   { href: '/', label: 'Dashboard', iconName: 'Home' },
   { href: '/journal', label: 'Journal', iconName: 'BookOpen' },
+  { href: '/mood-tracker', label: 'Mood Tracker', iconName: 'Smile' },
   { href: '/support-groups', label: 'Support Groups', iconName: 'Users' },
   { href: '/ai-assistant', label: 'AI Companion', iconName: 'Bot' }, 
   { href: '/connect', label: 'Connect Counselor', iconName: 'PhoneForwarded' },
