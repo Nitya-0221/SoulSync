@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Mail, Send, Info } from 'lucide-react';
+import { Mail, Send, Info, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 
@@ -65,7 +65,7 @@ export default function ContactUsPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required 
-                  className="bg-input text-input-foreground placeholder:text-muted-foreground"
+                  className="bg-input text-input-foreground"
                 />
               </div>
               <div className="space-y-2">
@@ -77,7 +77,7 @@ export default function ContactUsPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required 
-                  className="bg-input text-input-foreground placeholder:text-muted-foreground"
+                  className="bg-input text-input-foreground"
                 />
               </div>
               <div className="space-y-2">
@@ -89,11 +89,18 @@ export default function ContactUsPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   required 
-                  className="bg-input text-input-foreground placeholder:text-muted-foreground"
+                  className="bg-input text-input-foreground"
                 />
               </div>
               <Button type="submit" disabled={isSubmitting} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  'Send Message'
+                )}
               </Button>
             </form>
           </CardContent>

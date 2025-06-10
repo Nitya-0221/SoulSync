@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { CreditCard, Package, Wallet, History, Download, PlusCircle } from 'lucide-react';
+import { CreditCard, Package, Wallet, History, Download, PlusCircle, FileSearch } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const mockInvoices = [
@@ -117,8 +117,10 @@ export default function BillingPage() {
                     <TableCell className="text-muted-foreground">{invoice.description}</TableCell>
                     <TableCell className="text-muted-foreground">{invoice.amount}</TableCell>
                     <TableCell>
-                      <Badge variant={invoice.status === 'Paid' ? 'default' : 'secondary'} 
-                             className={invoice.status === 'Paid' ? 'bg-green-600/80 dark:bg-green-400/80 text-white' : ''}>
+                      <Badge 
+                        variant={invoice.status === 'Paid' ? 'default' : 'secondary'} 
+                        className={invoice.status === 'Paid' ? 'bg-green-600 hover:bg-green-600/90 text-white dark:bg-green-500 dark:hover:bg-green-500/90 dark:text-black' : ''}
+                      >
                         {invoice.status}
                       </Badge>
                     </TableCell>
@@ -133,7 +135,11 @@ export default function BillingPage() {
               </TableBody>
             </Table>
           ) : (
-            <p className="text-center py-4 text-muted-foreground">No billing history found.</p>
+            <div className="text-center py-10 text-muted-foreground flex flex-col items-center justify-center space-y-2">
+              <FileSearch className="h-12 w-12 text-muted-foreground/70" />
+              <p className="text-lg font-medium">No billing history found.</p>
+              <p className="text-sm">Your invoices will appear here once you have them.</p>
+            </div>
           )}
         </CardContent>
       </Card>

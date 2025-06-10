@@ -7,9 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
-import { Download, Trash2, ShieldCheck, Bell, UserCog, Watch, LinkIcon, Unlink, FileText } from 'lucide-react';
+import { Download, Trash2, ShieldCheck, Bell, UserCog, Watch, Link as LinkIconLucide, Unlink, FileText } from 'lucide-react'; // Renamed LinkIcon to LinkIconLucide
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 interface WearableStatus {
   fitbit: boolean;
@@ -90,7 +91,7 @@ export default function SettingsPage() {
                 {service.icon ? <service.icon className="h-6 w-6 text-primary mt-1" /> : <Watch className="h-6 w-6 text-muted-foreground mt-1" /> }
                 <div>
                   <Label htmlFor={`wearable-${service.id}`} className="font-medium text-card-foreground text-base">{service.name}</Label>
-                  <p className={cn("text-xs mt-0.5", wearableStatus[service.id] ? 'text-green-600 dark:text-green-400' : 'text-muted-foreground')}>
+                  <p className={cn("text-xs mt-0.5 font-medium", wearableStatus[service.id] ? 'text-green-600 dark:text-green-400' : 'text-muted-foreground')}>
                     Status: {wearableStatus[service.id] ? 'Connected' : 'Disconnected'}
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">{service.description}</p>
@@ -106,7 +107,7 @@ export default function SettingsPage() {
                     : "bg-primary hover:bg-primary/90 text-primary-foreground"
                 )}
               >
-                {wearableStatus[service.id] ? <Unlink className="mr-2 h-4 w-4" /> : <LinkIcon className="mr-2 h-4 w-4" />}
+                {wearableStatus[service.id] ? <Unlink className="mr-2 h-4 w-4" /> : <LinkIconLucide className="mr-2 h-4 w-4" />}
                 {wearableStatus[service.id] ? 'Disconnect' : 'Connect'}
               </Button>
             </div>
@@ -152,13 +153,11 @@ export default function SettingsPage() {
           <div className="space-y-3 p-4 border border-border rounded-lg bg-background/30">
             <Label htmlFor="privacy-policy" className="text-md font-medium text-card-foreground">Privacy Policy & Data Usage</Label>
             <p className="text-sm text-muted-foreground">Understand how SoulSync protects your privacy and manages your data. Read our full policy for details.</p>
-            <Button 
-              variant="outline" 
-              className="border-primary text-primary hover:bg-primary/10" 
-              onClick={() => toast({ title: "Navigating to Privacy Policy", description: "This would open the privacy policy document."})}
-            >
-              <FileText className="mr-2 h-4 w-4" />
-              View Privacy Policy
+            <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary/10">
+              <Link href="/privacy-policy">
+                <FileText className="mr-2 h-4 w-4" />
+                View Privacy Policy
+              </Link>
             </Button>
           </div>
         </CardContent>
