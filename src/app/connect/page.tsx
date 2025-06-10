@@ -1,13 +1,13 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { PhoneOutgoing, Video, MessageSquareHeart, UserCircle, ShieldCheck, BadgeCheck, MessagesSquare } from 'lucide-react';
+import { PhoneForwarded, Video, MessageSquareHeart, UserCircle, ShieldCheck, BadgeCheck, MessagesSquare } from 'lucide-react';
 
 export default function ConnectPage() {
   return (
     <div className="space-y-6 flex flex-col items-center text-center">
       <div className="flex items-center space-x-3">
-        <PhoneOutgoing className="h-8 w-8 text-primary" />
+        <PhoneForwarded className="h-8 w-8 text-primary" />
         <h1 className="text-3xl font-headline font-semibold text-foreground">Connect with a Counselor</h1>
       </div>
       <p className="text-lg text-muted-foreground max-w-2xl">
