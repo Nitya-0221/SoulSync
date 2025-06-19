@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Alegreya', 'serif'],
-        headline: ['Alegreya', 'serif'],
+        body: ['Inter', 'sans-serif'], // Updated font
+        headline: ['Inter', 'sans-serif'], // Updated font
         code: ['monospace'],
       },
       colors: {
