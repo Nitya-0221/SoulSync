@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 
 export interface NavItem {
   href: string;
@@ -35,11 +36,14 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   return (
+    <SidebarProvider>
     <div className="min-h-screen flex flex-col bg-background">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
-            <MobileSheetNav navItems={navItems} />
+            <div className="md:hidden">
+              <MobileSheetNav navItems={navItems} />
+            </div>
             <div className="hidden md:block">
               <Logo />
             </div>
@@ -97,12 +101,16 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
           </DropdownMenu>
         </div>
       </header>
-
+      
       <div className="flex flex-1 container max-w-screen-2xl mx-auto px-0 sm:px-0 lg:px-0">
+        <Sidebar className="hidden md:flex md:flex-col md:w-64 bg-sidebar text-sidebar-foreground border-r border-sidebar-border">
+          <SidebarNav navItems={navItems} />
+        </Sidebar>
         <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto bg-background text-foreground">
           {children}
         </main>
       </div>
+
       <footer className="p-6 text-center text-xs text-muted-foreground border-t border-border/40 space-y-4">
         <div>
           <Button
@@ -141,6 +149,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
         </div>
       </footer>
     </div>
+    </SidebarProvider>
   );
 };
 

@@ -18,7 +18,7 @@ const MobileSheetNav = ({ navItems }: MobileSheetNavProps) => {
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="text-primary-foreground">
+        <Button variant="ghost" size="icon" className="md:hidden text-primary-foreground">
           <Menu className="h-6 w-6 text-foreground" />
           <span className="sr-only">Toggle Navigation</span>
         </Button>

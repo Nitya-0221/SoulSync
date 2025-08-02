@@ -3,104 +3,104 @@
 @tailwind utilities;
 
 body {
-  font-family: 'Inter', sans-serif; /* Updated font */
+  font-family: 'Inter', sans-serif;
 }
 
 @layer base {
   :root {
-    --background: 35 70% 95%; /* Very Light Sand */
-    --foreground: 180 25% 20%; /* Dark Desaturated Teal */
+    --background: 229 34% 63%;   /* #7886C7 */
+    --foreground: 0 0% 15%; /* Dark Gray */
+    
+    --card: 229 34% 68%; /* Lighter shade of #7886C7 */
+    --card-foreground: 0 0% 15%;
 
-    --card: 35 60% 97%; /* Lighter Sand */
-    --card-foreground: 180 25% 20%; /* Dark Desaturated Teal */
+    --popover: 229 34% 73%;
+    --popover-foreground: 0 0% 15%;
 
-    --popover: 35 70% 93%; /* Slightly Darker Sand for popovers */
-    --popover-foreground: 180 25% 20%; /* Dark Desaturated Teal */
+    --primary: 233 40% 30%; /* #2D336B */
+    --primary-foreground: 0 0% 100%;
 
-    --primary: 175 55% 40%; /* Rich Teal */
-    --primary-foreground: 0 0% 100%; /* White */
+    --secondary: 227 34% 77%; /* #A9B5DF */
+    --secondary-foreground: 233 40% 20%;
 
-    --secondary: 175 40% 70%; /* Lighter Teal */
-    --secondary-foreground: 175 55% 25%; /* Darker Teal */
-
-    --muted: 35 50% 90%; /* Muted Sand */
-    --muted-foreground: 180 20% 35%; /* Medium Desaturated Teal */
-
-    --accent: 25 80% 60%; /* Warm Terracotta/Orange */
-    --accent-foreground: 0 0% 100%; /* White */
+    --muted: 229 30% 80%;
+    --muted-foreground: 233 30% 40%;
+    
+    --accent: 229 56% 46%; /* A brighter blue for accents */
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 35 40% 85%; /* Sandy Border */
-    --input: 35 60% 92%; /* Light Sandy Input BG */
-    --input-foreground: 180 25% 25%; /* Dark Teal Input Text */
-    --ring: 175 55% 40%; /* Rich Teal for focus rings */
+    --border: 229 25% 55%;
+    --input: 229 34% 72%;
+    --input-foreground: 228 52% 24%;
+    --ring: 229 56% 46%;
 
-    --chart-1: 175 55% 40%; /* Primary Teal */
-    --chart-2: 25 80% 60%;  /* Accent Orange */
-    --chart-3: 175 65% 50%;  /* Brighter Teal */
-    --chart-4: 25 70% 70%;  /* Lighter Orange */
-    --chart-5: 175 45% 30%;  /* Darker Muted Teal */
+    --chart-1: 233 40% 30%; /* #2D336B */
+    --chart-2: 229 56% 46%;
+    --chart-3: 227 34% 77%; /* #A9B5DF */
+    --chart-4: 229 34% 63%; /* #7886C7 */
+    --chart-5: 233 30% 50%;
+
     --radius: 0.5rem;
 
     /* Sidebar specific theme */
-    --sidebar-background: 180 30% 25%; /* Darker Teal */
-    --sidebar-foreground: 35 50% 90%;    /* Light Sand */
-    --sidebar-primary: 175 50% 50%;   /* Brighter Teal for sidebar primary */
-    --sidebar-primary-foreground: 0 0% 100%; /* White text on sidebar primary */
-    --sidebar-accent: 25 75% 65%;     /* Warm Orange for sidebar accent */
-    --sidebar-accent-foreground: 0 0% 100%; /* White text on sidebar accent */
-    --sidebar-border: 180 30% 20%;     /* Very Dark Teal border for sidebar */
-    --sidebar-ring: 175 50% 50%;      /* Sidebar Primary for focus rings */
+    --sidebar-background: 233 40% 20%; /* Darker version of primary */
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 229 56% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 227 34% 77%;
+    --sidebar-accent-foreground: 233 40% 15%;
+    --sidebar-border: 233 40% 15%;
+    --sidebar-ring: 229 56% 50%;
   }
 
   .dark {
-    --background: 200 15% 12%; /* Very Dark Cool Grey/Blue */
-    --foreground: 35 40% 90%; /* Light Sandy/Off-White */
+    --background: 228 52% 15%;   /* Very Dark Blue */
+    --foreground: 0 0% 95%;     /* Off-white */
 
-    --card: 200 15% 18%; /* Dark Cool Grey/Blue Card */
-    --card-foreground: 35 40% 90%; /* Light Sandy/Off-White */
+    --card: 228 50% 20%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 200 15% 15%; /* Darker Cool Grey/Blue Popover */
-    --popover-foreground: 35 40% 90%; /* Light Sandy/Off-White */
+    --popover: 228 50% 17%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 175 60% 55%; /* Brighter Teal for Dark Mode Primary */
-    --primary-foreground: 180 25% 10%; /* Very Dark Teal for contrast on primary */
+    --primary: 229 34% 63%; /* #7886C7 */
+    --primary-foreground: 233 40% 15%;
 
-    --secondary: 175 40% 30%; /* Muted Dark Teal */
-    --secondary-foreground: 35 40% 85%; /* Light Sandy */
+    --secondary: 233 40% 30%; /* #2D336B */
+    --secondary-foreground: 0 0% 95%;
 
-    --muted: 200 10% 25%; /* Dark Cool Muted Grey/Blue */
-    --muted-foreground: 35 30% 70%; /* Greyish Sand */
+    --muted: 228 45% 25%;
+    --muted-foreground: 229 30% 70%;
 
-    --accent: 25 70% 65%; /* Slightly Lighter Terracotta for Dark Mode Accent */
-    --accent-foreground: 0 0% 10%; /* Dark for contrast on accent */
+    --accent: 227 34% 77%; /* #A9B5DF */
+    --accent-foreground: 233 40% 15%;
 
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 200 15% 25%; /* Cool Grey/Blue Border */
-    --input: 200 15% 22%; /* Dark Cool Input BG */
-    --input-foreground: 35 40% 90%; /* Light Sandy Input Text */
-    --ring: 175 60% 55%; /* Brighter Teal for focus rings */
+    --border: 228 45% 25%;
+    --input: 228 45% 25%;
+    --input-foreground: 0 0% 95%;
+    --ring: 227 34% 77%;
 
-     /* Chart colors for dark mode */
-    --chart-1: 175 60% 55%; /* Primary Teal - Dark Mode */
-    --chart-2: 25 70% 65%;  /* Accent Orange - Dark Mode */
-    --chart-3: 175 70% 65%;  /* Even Brighter Teal */
-    --chart-4: 25 60% 75%;  /* Paler Orange */
-    --chart-5: 175 50% 45%;  /* Medium Teal */
+    --chart-1: 229 34% 63%; /* #7886C7 */
+    --chart-2: 227 34% 77%; /* #A9B5DF */
+    --chart-3: 233 40% 45%;
+    --chart-4: 229 56% 55%;
+    --chart-5: 0 0% 95%;
 
     /* Sidebar specific theme for dark mode */
-    --sidebar-background: 200 20% 8%; /* Very Dark, almost black, cool tone */
-    --sidebar-foreground: 35 40% 85%; /* Light Sandy */
-    --sidebar-primary: 175 55% 60%;   /* Teal for dark sidebar primary */
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 25 65% 70%;     /* Lighter Orange for dark sidebar accent */
-    --sidebar-accent-foreground: 0 0% 10%;
-    --sidebar-border: 200 20% 5%;
-    --sidebar-ring: 175 55% 60%;      /* Dark mode sidebar primary for focus rings */
+    --sidebar-background: 228 52% 12%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 229 34% 63%;
+    --sidebar-primary-foreground: 233 40% 15%;
+    --sidebar-accent: 227 34% 77%;
+    --sidebar-accent-foreground: 233 40% 15%;
+    --sidebar-border: 228 52% 8%;
+    --sidebar-ring: 227 34% 77%;
   }
 }
 
