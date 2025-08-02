@@ -43,7 +43,7 @@ export default function ContactUsPage() {
         Have questions, feedback, or need support? We&apos;re here to help.
       </p>
 
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid md:grid-cols-2 gap-8 items-start">
         <Card className="bg-card text-card-foreground shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
           <CardHeader>
             <CardTitle className="text-xl flex items-center">
@@ -106,30 +106,32 @@ export default function ContactUsPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card text-card-foreground shadow-lg h-fit transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
-          <CardHeader>
-            <CardTitle className="text-xl flex items-center">
-              <Info className="mr-2 h-5 w-5 text-primary" />
-              Other Ways to Reach Us
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-muted-foreground">
-            <div>
-              <h3 className="font-semibold text-card-foreground">General Inquiries:</h3>
-              <p>For general questions about SoulSync, features, or partnerships.</p>
-              <a href="mailto:info@soulsync.example.com" className="text-primary hover:underline">info@soulsync.example.com</a>
-            </div>
-            <div>
-              <h3 className="font-semibold text-card-foreground">Support:</h3>
-              <p>If you need technical assistance or help with your account.</p>
-              <a href="mailto:support@soulsync.example.com" className="text-primary hover:underline">support@soulsync.example.com</a>
-            </div>
-            <div>
-              <h3 className="font-semibold text-card-foreground">Response Time:</h3>
-              <p>We aim to respond to all inquiries within 24-48 business hours. Thank you for your patience.</p>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="space-y-6">
+          <Card className="bg-card text-card-foreground shadow-lg h-fit transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
+            <CardHeader>
+              <CardTitle className="text-xl flex items-center">
+                <Info className="mr-2 h-5 w-5 text-primary" />
+                Other Ways to Reach Us
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 text-muted-foreground">
+              <div>
+                <h3 className="font-semibold text-card-foreground">General Inquiries:</h3>
+                <p>For general questions about SoulSync, features, or partnerships.</p>
+                <a href="mailto:info@soulsync.example.com" className="text-primary hover:underline">info@soulsync.example.com</a>
+              </div>
+              <div>
+                <h3 className="font-semibold text-card-foreground">Support:</h3>
+                <p>If you need technical assistance or help with your account.</p>
+                <a href="mailto:support@soulsync.example.com" className="text-primary hover:underline">support@soulsync.example.com</a>
+              </div>
+              <div>
+                <h3 className="font-semibold text-card-foreground">Response Time:</h3>
+                <p>We aim to respond to all inquiries within 24-48 business hours. Thank you for your patience.</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );
