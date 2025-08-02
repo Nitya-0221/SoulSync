@@ -22,24 +22,29 @@ const moodChartConfig = Object.keys(moodColors).reduce((acc, mood) => {
   return acc;
 }, {} as ChartConfig);
 
+const mockMoodLogs: MoodLog[] = [
+    { id: '1', mood: 'Happy', notes: 'Great day at work, feeling productive!', timestamp: new Date(new Date().setDate(new Date().getDate() - 1)) },
+    { id: '2', mood: 'Anxious', notes: 'Big presentation tomorrow, feeling nervous.', timestamp: new Date(new Date().setDate(new Date().getDate() - 2)) },
+    { id: '3', mood: 'Okay', notes: 'Just a regular day.', timestamp: new Date(new Date().setDate(new Date().getDate() - 3)) },
+    { id: '4', mood: 'Calm', notes: 'Did a 10-minute meditation, feeling centered.', timestamp: new Date(new Date().setDate(new Date().getDate() - 4)) },
+    { id: '5', mood: 'Sad', notes: 'Missing my family today.', timestamp: new Date(new Date().setDate(new Date().getDate() - 5)) },
+    { id: '6', mood: 'Happy', notes: 'Caught up with an old friend.', timestamp: new Date(new Date().setDate(new Date().getDate() - 6)) },
+    { id: '7', mood: 'Okay', notes: '', timestamp: new Date(new Date().setDate(new Date().getDate() - 7)) },
+];
 
 export default function MoodTrackerPage() {
   const [moodLogs, setMoodLogs] = useState<MoodLog[]>([]);
   const [moodFrequencyData, setMoodFrequencyData] = useState<Array<{ mood: string; count: number }>>([]);
 
   useEffect(() => {
-    const storedMoodLogs = localStorage.getItem('soulSyncMoodLogs');
-    if (storedMoodLogs) {
-      const parsedLogs: MoodLog[] = JSON.parse(storedMoodLogs).map((log: MoodLog) => ({
-        ...log,
-        timestamp: new Date(log.timestamp)
-      }));
-      setMoodLogs(parsedLogs.sort((a,b) => b.timestamp.getTime() - a.timestamp.getTime())); // Sort newest first
+    const processLogs = (logs: MoodLog[]) => {
+      const sortedLogs = logs.sort((a,b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+      setMoodLogs(sortedLogs);
 
-      // Calculate mood frequency
+      // Calculate mood frequency for the last 7 days from the provided logs
       const sevenDaysAgo = new Date();
       sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-      const recentLogs = parsedLogs.filter(log => log.timestamp >= sevenDaysAgo);
+      const recentLogs = logs.filter(log => new Date(log.timestamp) >= sevenDaysAgo);
       
       const frequency: Record<string, number> = {};
       recentLogs.forEach(log => {
@@ -47,6 +52,17 @@ export default function MoodTrackerPage() {
       });
       const chartData = Object.entries(frequency).map(([mood, count]) => ({ mood, count }));
       setMoodFrequencyData(chartData);
+    };
+
+    const storedMoodLogs = localStorage.getItem('soulSyncMoodLogs');
+    if (storedMoodLogs) {
+      const parsedLogs: MoodLog[] = JSON.parse(storedMoodLogs).map((log: MoodLog) => ({
+        ...log,
+        timestamp: new Date(log.timestamp)
+      }));
+       processLogs(parsedLogs);
+    } else {
+        processLogs(mockMoodLogs);
     }
   }, []);
 
@@ -143,7 +159,7 @@ export default function MoodTrackerPage() {
                         <span className="font-semibold text-card-foreground">{log.mood}</span>
                       </div>
                       <span className="text-xs text-muted-foreground">
-                        {log.timestamp.toLocaleDateString()} - {log.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        {new Date(log.timestamp).toLocaleDateString()} - {new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
                     {log.notes && <p className="text-sm text-muted-foreground italic whitespace-pre-wrap">"{log.notes}"</p>}
