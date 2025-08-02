@@ -65,93 +65,95 @@ export default function MoodTrackerPage() {
         Track your emotional landscape. Review your logged moods and identify patterns over time.
       </p>
 
-      <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
-        <CardHeader>
-          <CardTitle className="text-xl flex items-center">
-            <BarChart3 className="mr-2 h-6 w-6 text-primary" />
-            Mood Frequency (Last 7 Days)
-          </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            Visualize how you've been feeling recently.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {moodFrequencyData.length > 0 ? (
-            <ChartContainer config={moodChartConfig} className="h-[300px] w-full">
-              <BarChart data={moodFrequencyData} margin={{ top: 5, right: 20, left: -20, bottom: 5 }}>
-                <CartesianGrid vertical={false} strokeDasharray="3 3" />
-                <XAxis 
-                  dataKey="mood" 
-                  tickLine={false} 
-                  axisLine={false} 
-                  tickMargin={8}
-                  stroke="hsl(var(--foreground))" 
-                />
-                <YAxis 
-                  allowDecimals={false} 
-                  tickLine={false} 
-                  axisLine={false} 
-                  tickMargin={8}
-                  stroke="hsl(var(--foreground))" 
-                />
-                <RechartsTooltip 
-                  cursor={false} 
-                  content={<ChartTooltipContent indicator="dot" />}
-                />
-                <Bar dataKey="count" radius={4}>
-                  {moodFrequencyData.map((entry, index) => (
-                    <rect key={`cell-${index}`} fill={moodColors[entry.mood as MoodOptionType] || 'hsl(var(--muted))'} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ChartContainer>
-          ) : (
-            <div className="text-center py-10 text-muted-foreground flex flex-col items-center justify-center space-y-2">
-              <AlertCircle className="h-12 w-12 text-muted-foreground/70" />
-              <p className="text-lg font-medium">No mood data logged recently.</p>
-              <p className="text-sm">Log your mood on the dashboard to see trends here.</p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      <div className="grid md:grid-cols-2 gap-8 items-start">
+        <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
+          <CardHeader>
+            <CardTitle className="text-xl flex items-center">
+              <BarChart3 className="mr-2 h-6 w-6 text-primary" />
+              Mood Frequency (Last 7 Days)
+            </CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Visualize how you've been feeling recently.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {moodFrequencyData.length > 0 ? (
+              <ChartContainer config={moodChartConfig} className="h-[300px] w-full">
+                <BarChart data={moodFrequencyData} margin={{ top: 5, right: 20, left: -20, bottom: 5 }}>
+                  <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                  <XAxis 
+                    dataKey="mood" 
+                    tickLine={false} 
+                    axisLine={false} 
+                    tickMargin={8}
+                    stroke="hsl(var(--foreground))" 
+                  />
+                  <YAxis 
+                    allowDecimals={false} 
+                    tickLine={false} 
+                    axisLine={false} 
+                    tickMargin={8}
+                    stroke="hsl(var(--foreground))" 
+                  />
+                  <RechartsTooltip 
+                    cursor={false} 
+                    content={<ChartTooltipContent indicator="dot" />}
+                  />
+                  <Bar dataKey="count" radius={4}>
+                    {moodFrequencyData.map((entry, index) => (
+                      <rect key={`cell-${index}`} fill={moodColors[entry.mood as MoodOptionType] || 'hsl(var(--muted))'} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ChartContainer>
+            ) : (
+              <div className="text-center py-10 text-muted-foreground flex flex-col items-center justify-center space-y-2">
+                <AlertCircle className="h-12 w-12 text-muted-foreground/70" />
+                <p className="text-lg font-medium">No mood data logged recently.</p>
+                <p className="text-sm">Log your mood on the dashboard to see trends here.</p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
 
-      <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
-        <CardHeader>
-          <CardTitle className="text-xl flex items-center">
-            <ListOrdered className="mr-2 h-6 w-6 text-primary" />
-            Mood Log History
-          </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            A chronological list of your logged moods.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {moodLogs.length === 0 ? (
-            <div className="text-center py-10 text-muted-foreground flex flex-col items-center justify-center space-y-2">
-              <AlertCircle className="h-12 w-12 text-muted-foreground/70" />
-               <p className="text-lg font-medium">No moods logged yet.</p>
-               <p className="text-sm">Start logging your mood from the dashboard!</p>
-            </div>
-          ) : (
-            <ul className="space-y-4 max-h-[500px] overflow-y-auto pr-2">
-              {moodLogs.map(log => (
-                <li key={log.id} className="p-4 border border-border rounded-lg bg-background/50">
-                  <div className="flex items-center justify-between mb-1">
-                    <div className="flex items-center">
-                      <span className="text-2xl mr-2">{getMoodEmoji(log.mood)}</span>
-                      <span className="font-semibold text-card-foreground">{log.mood}</span>
+        <Card className="shadow-lg bg-card text-card-foreground transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary/30">
+          <CardHeader>
+            <CardTitle className="text-xl flex items-center">
+              <ListOrdered className="mr-2 h-6 w-6 text-primary" />
+              Mood Log History
+            </CardTitle>
+            <CardDescription className="text-muted-foreground">
+              A chronological list of your logged moods.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {moodLogs.length === 0 ? (
+              <div className="text-center py-10 text-muted-foreground flex flex-col items-center justify-center space-y-2">
+                <AlertCircle className="h-12 w-12 text-muted-foreground/70" />
+                 <p className="text-lg font-medium">No moods logged yet.</p>
+                 <p className="text-sm">Start logging your mood from the dashboard!</p>
+              </div>
+            ) : (
+              <ul className="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+                {moodLogs.map(log => (
+                  <li key={log.id} className="p-4 border border-border rounded-lg bg-background/50">
+                    <div className="flex items-center justify-between mb-1">
+                      <div className="flex items-center">
+                        <span className="text-2xl mr-2">{getMoodEmoji(log.mood)}</span>
+                        <span className="font-semibold text-card-foreground">{log.mood}</span>
+                      </div>
+                      <span className="text-xs text-muted-foreground">
+                        {log.timestamp.toLocaleDateString()} - {log.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </span>
                     </div>
-                    <span className="text-xs text-muted-foreground">
-                      {log.timestamp.toLocaleDateString()} - {log.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                    </span>
-                  </div>
-                  {log.notes && <p className="text-sm text-muted-foreground italic whitespace-pre-wrap">"{log.notes}"</p>}
-                </li>
-              ))}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
+                    {log.notes && <p className="text-sm text-muted-foreground italic whitespace-pre-wrap">"{log.notes}"</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
