@@ -99,9 +99,6 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
       </header>
 
       <div className="flex flex-1 container max-w-screen-2xl mx-auto px-0 sm:px-0 lg:px-0">
-        <aside className="hidden md:flex md:w-64 lg:w-72 flex-col border-r border-border/40 bg-sidebar text-sidebar-foreground">
-          <SidebarNav navItems={navItems} />
-        </aside>
         <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto bg-background text-foreground">
           {children}
         </main>
